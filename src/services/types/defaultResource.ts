@@ -7,6 +7,7 @@ export interface DefaultResourceDto {
   thematicAreaFilter: FilterItem[];
   documentTypeFilter: FilterItem[];
   yearFilter: FilterItem[];
+  languageFilter?: FilterItem[];
   resourceTypeFilter?: FilterItem[];
   eventFilter?: FilterItem[];
   totalFound: number;
@@ -25,4 +26,5 @@ export interface DefaultResourceItemDto {
   resourceType?: string;
   year?: string;
   modality?: string;
+  languages?: string[];
 }

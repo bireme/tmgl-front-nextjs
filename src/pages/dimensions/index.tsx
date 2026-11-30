@@ -1,3 +1,4 @@
+import { collectionDescription } from "@/server/collectionMetadata";
 import { publishedPosts } from "@/server/wordpress";
 import type { Post } from "@/services/types/posts.dto";
 import { Center, Container, Flex } from "@mantine/core";
@@ -78,5 +79,9 @@ export default function Dimensions({ initialPosts }: { initialPosts: Post[] }) {
 }
 
 export async function getServerSideProps() {
-  return { props: { initialPosts: await publishedPosts("dimensions", undefined, { parent: 0 }) } };
+  const [initialPosts, seoDescription] = await Promise.all([
+    publishedPosts("dimensions", undefined, { parent: 0 }),
+    collectionDescription("dimensions"),
+  ]);
+  return { props: { initialPosts, seoDescription } };
 }

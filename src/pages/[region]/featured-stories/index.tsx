@@ -1,3 +1,4 @@
+import { collectionPageProps } from "@/server/collectionMetadata";
 import { BreadCrumbs } from "@/components/breadcrumbs";
 import { Container, Flex } from "@mantine/core";
 import { IconLayoutGrid, IconLayoutList } from "@tabler/icons-react";
@@ -105,6 +106,4 @@ export default function FeaturedStories() {
 }
 
 // Dynamic routes need request-time rendering so metadata contains the actual URL.
-export async function getServerSideProps() {
-  return { props: {} };
-}
+export const getServerSideProps = collectionPageProps("featured-stories");

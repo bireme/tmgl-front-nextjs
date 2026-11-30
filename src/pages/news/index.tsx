@@ -1,3 +1,4 @@
+import { collectionPageProps } from "@/server/collectionMetadata";
 import { Container, Flex } from "@mantine/core";
 import { IconLayoutGrid, IconLayoutList } from "@tabler/icons-react";
 import { useContext, useState } from "react";
@@ -65,3 +66,5 @@ export default function News() {
     </>
   );
 }
+
+export const getServerSideProps = collectionPageProps("news");

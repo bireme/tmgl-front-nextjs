@@ -1,3 +1,4 @@
+import { collectionPageProps } from "@/server/collectionMetadata";
 import { Container, Grid } from "@mantine/core";
 import { FeedSection, TrendingTopicsFeedSection } from "@/components/feed";
 
@@ -37,3 +38,5 @@ export default function TrendingTopics() {
     </>
   );
 }
+
+export const getServerSideProps = collectionPageProps("recent-literature-reviews");

@@ -5,13 +5,14 @@ import {
   MultimediaServiceDto,
 } from "../types/multimediaTypes";
 import {
-  applyDefaultResourceFilters,
   mapJoinedMultLangArrayToFilterItem,
   parseMultLangFilter,
   parseMultLangStringAttr,
 } from "./utils";
 
-import { DefaultResourceDto } from "../types/defaultResource";
+import { collectionPage, loadAllResources, repositoryQuery } from "./resourceCollection";
+
+import { DefaultResourceDto, DefaultResourceItemDto } from "../types/defaultResource";
 import SparkMD5 from "spark-md5";
 import axios from "axios";
 import { getRegionByCountry } from "@/components/feed/utils";
@@ -53,7 +54,74 @@ const resolveDescription = (obj: MultimediaObject, lang: string): string => {
   return contentNotes.map((note) => String(note).trim()).find(Boolean) || "";
 };
 
+const FALLBACK_THUMBNAIL = "/local/jpeg/multimedia.jpg";
+
 export class MultimediaService {
+  private collections = new Map<string, {
+    expires: number;
+    promise: Promise<DefaultResourceItemDto[]>;
+  }>();
+  private thumbnails = new Map<string, { expires: number; promise: Promise<string> }>();
+
+  private collection(lang: string): Promise<DefaultResourceItemDto[]> {
+    const cached = this.collections.get(lang);
+    if (cached && cached.expires > Date.now()) return cached.promise;
+    if (this.collections.size >= 5) this.collections.delete(this.collections.keys().next().value!);
+    const entry = {
+      expires: Infinity,
+      promise: loadAllResources((size, offset) =>
+        this.getMultimediaResource(size, offset, lang)
+      ),
+    };
+    this.collections.set(lang, entry);
+    void entry.promise.then(() => {
+      entry.expires = Date.now() + 60_000;
+    }, () => {
+      if (this.collections.get(lang) === entry) this.collections.delete(lang);
+    });
+    return entry.promise;
+  }
+
+  private resolveThumbnail(url: string, type: string): Promise<string> {
+    if (!url) return Promise.resolve(FALLBACK_THUMBNAIL);
+    const key = `${type}:${url}`;
+    const cached = this.thumbnails.get(key);
+    if (cached && cached.expires > Date.now()) return cached.promise;
+    if (this.thumbnails.size >= 1000) this.thumbnails.delete(this.thumbnails.keys().next().value!);
+    const entry = {
+      expires: Infinity,
+      promise: (async () => {
+        try {
+          if (type === "video") {
+            const { data } = await axios.post('/api/video-thumbnail', { url }, { timeout: 3000 });
+            return data.thumbnail || FALLBACK_THUMBNAIL;
+          }
+          if (/\.(?:jpe?g|png|gif|webp|svg)(?:[?#]|$)/i.test(url)) return url;
+          if (["Imagem fixa", "Slide"].includes(type)) {
+            // This endpoint already reuses generated PDFs from the server cache.
+            const { data } = await axios.post('/api/pdf-image', { url }, { timeout: 30000 });
+            return data.file || FALLBACK_THUMBNAIL;
+          }
+          return FALLBACK_THUMBNAIL;
+        } catch {
+          return FALLBACK_THUMBNAIL;
+        }
+      })(),
+    };
+    this.thumbnails.set(key, entry);
+    void entry.promise.then((thumbnail) => {
+      // Retry temporary failures soon; successful previews survive page changes.
+      entry.expires = Date.now() + (thumbnail === FALLBACK_THUMBNAIL ? 30_000 : 86_400_000);
+    });
+    return entry.promise;
+  }
+
+  private async populateThumbnails(items: DefaultResourceItemDto[]): Promise<void> {
+    await mapConcurrent(items, 2, async (item) => {
+      item.thumbnail = await this.resolveThumbnail(item.link, item.modality || "");
+    });
+  }
+
   public getResources = async (
     count: number,
     start: number,
@@ -61,37 +129,8 @@ export class MultimediaService {
     lang?: string
   ): Promise<MultimediaServiceDto> => {
     try {
-      let query = undefined;
-      let q = undefined;
-      const countryQueryCount = queryItems?.filter(
-        (q) => q.parameter == "country"
-      ).length
-        ? queryItems?.filter((q) => q.parameter == "country").length
-        : 0;
-
-      if (countryQueryCount <= 1)
-        query = `thematic_area:"TMGL"${queryItems ? "&" : ""}${
-          queryItems
-            ? queryItems
-                .map((k) => {
-                  return `${k.parameter}:"${k.query}"`;
-                })
-                .join("&")
-            : ""
-        }`;
-      else {
-        query = `thematic_area:"TMGL&"${
-          queryItems
-            ? queryItems
-                .filter((q) => q.parameter != "country")
-                .map((k) => {
-                  return `${k.parameter}:"${k.query}"`;
-                })
-                .join("&")
-            : ""
-        }`;
-      }
-      q = "*:*";
+      const query = repositoryQuery('thematic_area:"TMGL"', queryItems);
+      const q = "*:*";
 
       let { data } = await axios.post<MultimediaResponse>(`/api/multimedia`, {
         query,
@@ -102,16 +141,11 @@ export class MultimediaService {
       });
       let returnObj = data.data.diaServerResponse[0];
 
-      for (let i = 0; i < returnObj.response.docs.length; i++) {
-        const doc = returnObj.response.docs[i];
-
-        if (doc.media_type == "video") {
-          let thumbnail = await this.getVideoThumbnail(doc);
-          doc.thumbnail = thumbnail;
-        } else {
-          doc.thumbnail = doc.link[0];
-        }
-      }
+      await mapConcurrent(returnObj.response.docs, 2, async (doc) => {
+        doc.thumbnail = doc.media_type === "video"
+          ? await this.getVideoThumbnail(doc)
+          : doc.link[0];
+      });
 
       returnObj.response.docs = returnObj.response.docs.reverse();
 
@@ -153,22 +187,11 @@ export class MultimediaService {
     baseFilter?: string,
     thumbnail?: boolean
   ): Promise<DefaultResourceDto> => {
-    let query = undefined;
-    let q = undefined;
-
-    query = `thematic_area:"${baseFilter ? baseFilter : "TMGL"}"${
-      queryItems ? "&" : ""
-    }${
+    const query = repositoryQuery(
+      `thematic_area:"${baseFilter || "TMGL"}"`,
       queryItems
-        ? queryItems
-            .map((k) => {
-              return `${k.parameter}:"${k.query}"`;
-            })
-            .join("&")
-        : ""
-    }`;
-
-    q = "*:*";
+    );
+    const q = "*:*";
 
     let { data } = await axios.post<MultimediaResponse>(`/api/multimedia`, {
       query,
@@ -180,66 +203,6 @@ export class MultimediaService {
     if (data) {
       const docs = [];
       const docsRaw = data.data.diaServerResponse[0].response.docs;
-
-      // Process thumbnails in parallel for better performance
-      if (thumbnail) {
-        // Separate videos and images for different processing
-        const videoItems = docsRaw.filter(d => d.media_type === "video");
-        const imageItems = docsRaw.filter(d => 
-          d.media_type === "Imagem fixa" || d.media_type === "Slide"
-        );
-
-        // Process videos in parallel with better error handling
-        const videoPromises = videoItems.map(async (d) => {
-          try {
-            const thumbnail = await this.getVideoThumbnail(d);
-            d.thumbnail = thumbnail || "/local/jpeg/multimedia.jpg";
-          } catch (err) {
-            console.warn("Erro ao gerar thumbnail de vídeo:", err);
-            d.thumbnail = "/local/jpeg/multimedia.jpg"; // Fallback image
-          }
-          return d;
-        });
-
-        // Check existing thumbnails for images in batch
-        let thumbnailCheckResults: Record<string, any> = {};
-        if (imageItems.length > 0) {
-          try {
-            const urls = imageItems.map(d => d.link[0]);
-            const { data } = await axios.post('/api/check-thumbnails', { urls });
-            thumbnailCheckResults = data.results.reduce((acc: any, result: any) => {
-              acc[result.url] = result;
-              return acc;
-            }, {});
-          } catch (err) {
-            console.warn("Erro ao verificar thumbnails em lote:", err);
-          }
-        }
-
-        // Process images with batch check results
-        const imagePromises = mapConcurrent(imageItems, 2, async (d) => {
-          d.thumbnail = d.link[0];
-          const checkResult = thumbnailCheckResults[d.thumbnail];
-          
-          if (checkResult && checkResult.exists) {
-            d.thumbnail = checkResult.thumbnail;
-          } else {
-            try {
-              const { data } = await axios.post(`/api/pdf-image`, {
-                url: d.thumbnail,
-              });
-              d.thumbnail = data.file;
-            } catch (err) {
-              console.warn("Erro ao gerar thumbnail:", err);
-              d.thumbnail = "";
-            }
-          }
-          return d;
-        });
-
-        // Wait for all thumbnails to be processed in parallel
-        await Promise.all([...videoPromises, imagePromises]);
-      }
 
       for (const d of docsRaw) {
 
@@ -267,11 +230,7 @@ export class MultimediaService {
             ? d.title
             : "",
           thumbnail: d.thumbnail,
-          modality: d.media_type
-            ? parseMultLangStringAttr(
-                d.media_type[0].split("|").map((i) => i.replace("^", "|"))
-              ).find((i) => i.lang == lang)?.content
-            : "",
+          modality: d.media_type,
           country: d.publication_country
             ? parseMultLangStringAttr(
                 d.publication_country[0]
@@ -292,6 +251,7 @@ export class MultimediaService {
             : "",
         });
       }
+      if (thumbnail) await this.populateThumbnails(docs);
       return {
         data: docs,
         countryFilter: data.data.diaServerResponse[0].response.docs
@@ -387,80 +347,14 @@ export class MultimediaService {
     queryItems?: Array<queryType>,
     thumbnail?: boolean
   ): Promise<DefaultResourceDto> => {
-    const allResults = await Promise.all([
-      this.getMultimediaResource(
-        750,
-        0,
-        lang,
-        [],
-        false,
-        undefined,
-        thumbnail ? true : false
-      ),
-    ]);
-
-    const mergedData = allResults.flatMap((r) => r.data);
-
-    const orderedData = mergedData.slice().sort((a, b) => {
-      const yA = Number.parseInt(a.year ?? "0", 10) || 0;
-      const yB = Number.parseInt(b.year ?? "0", 10) || 0;
-      if (yA !== yB) return yB - yA;
-
-      const aKey = (a.id ?? a.title ?? a.excerpt ?? "")
-        .toString()
-        .toLowerCase();
-      const bKey = (b.id ?? b.title ?? b.excerpt ?? "")
-        .toString()
-        .toLowerCase();
-      return aKey.localeCompare(bKey);
-    });
-
-    // aplica filtro só se houver itens
-    const hasQuery = Array.isArray(queryItems) && queryItems.length > 0;
-
-    // não deixe o TS inferir union esquisito → anote como unknown
-    const filteredResult: unknown = hasQuery
-      ? applyDefaultResourceFilters(queryItems!, orderedData)
-      : orderedData;
-
-    // normalize para SEMPRE virar array (sem mudar DTOs/funções existentes)
-    const filteredArray = Array.isArray(filteredResult)
-      ? filteredResult
-      : filteredResult &&
-        typeof filteredResult === "object" &&
-        "data" in (filteredResult as any) &&
-        Array.isArray((filteredResult as any).data)
-      ? (filteredResult as any).data
-      : orderedData;
-
-    // paginação
-    const pageSize = Math.max(0, count);
-    const window = filteredArray.slice(start, start + pageSize + 1);
-    const hasNext = window.length > pageSize;
-    const paginated = hasNext ? window.slice(0, pageSize) : window;
-
+    const resources = await this.collection(lang);
+    const page = collectionPage(resources, count, start, queryItems);
+    // Keep cached metadata immutable and prepare only the visible page.
+    page.data = page.data.map((item) => ({ ...item }));
+    if (thumbnail) await this.populateThumbnails(page.data);
     return {
-      data: paginated,
-      totalFound: filteredArray.length,
-      countryFilter: allResults[0].countryFilter.sort((a, b) =>
-        a.type.localeCompare(b.type)
-      ),
-      documentTypeFilter: allResults[0].documentTypeFilter.sort((a, b) =>
-        a.type.localeCompare(b.type)
-      ),
-      eventFilter: allResults[0].eventFilter?.sort((a, b) =>
-        a.type.localeCompare(b.type)
-      ),
-      regionFilter: allResults[0].regionFilter,
-      thematicAreaFilter: allResults[0].thematicAreaFilter.sort((a, b) =>
-        a.type.localeCompare(b.type)
-      ),
-      yearFilter: allResults[0].yearFilter.sort(
-        (a, b) => Number(a.type) + Number(b.type)
-      ),
-      resourceTypeFilter: allResults[0].resourceTypeFilter?.sort((a, b) =>
-        a.type.localeCompare(b.type)
-      ),
+      ...page,
+      resourceTypeFilter: page.documentTypeFilter,
     };
   };
 
@@ -476,18 +370,7 @@ export class MultimediaService {
   };
 
   public getVideoThumbnail = async (obj: MultimediaObject): Promise<string> => {
-    const url = obj.link[0];
-
-    try {
-      // Use our proxy API to avoid CORS issues and handle API changes
-      const { data } = await axios.post('/api/video-thumbnail', { url }, {
-        timeout: 3000 // 3 second timeout to avoid hanging
-      });
-      return data.thumbnail || "/local/jpeg/multimedia.jpg";
-    } catch (error) {
-      console.warn("Erro ao obter thumbnail de vídeo:", error);
-      return "/local/jpeg/multimedia.jpg";
-    }
+    return this.resolveThumbnail(obj.link[0], "video");
   };
 
   public getCachedThumbnailPath(url: string): string {

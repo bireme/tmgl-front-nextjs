@@ -1,3 +1,4 @@
+import { collectionPageProps } from "@/server/collectionMetadata";
 import { Container, Flex } from "@mantine/core";
 import { IconLayoutGrid, IconLayoutList } from "@tabler/icons-react";
 import { useContext, useState } from "react";
@@ -61,3 +62,5 @@ export default function DatabaseRepositories() {
     </>
   );
 }
+
+export const getServerSideProps = collectionPageProps("databases-and-repositories");

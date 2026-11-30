@@ -172,7 +172,7 @@ export default function CountryHome({ initialPost }: { initialPost: Post }) {
         }
       }
     }
-  }, [setRegionName, region, setCountryName, country, _service]);
+  }, [setRegionName, region, setCountryName, country, _service, router.asPath]);
 
   useEffect(() => {
     getPageProperties();
@@ -362,19 +362,12 @@ export default function CountryHome({ initialPost }: { initialPost: Post }) {
           )}
 
           <TrendingCarrocel
-            allFilter={
-              !properties?.rss_filter
-                ? country
-                  ? country.toString()
-                  : undefined
-                : undefined
-            }
             title={
               properties?.translate_labels.rss_label ||
               "Recent literature reviews"
             }
             rssString={
-              properties?.rss_filter ? properties?.rss_filter : undefined
+              initialPost.acf?.rss_filter
             }
             exploreAllLabel={
               properties?.translate_labels.rss_see_more_label || "Explore all"

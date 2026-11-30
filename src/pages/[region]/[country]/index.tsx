@@ -1,3 +1,4 @@
+import { countryPageProps } from "@/server/wordpress";
 import { useMemo, useCallback, useContext, useEffect, useState } from "react";
 import { Alert, Container, Flex, Grid, LoadingOverlay } from "@mantine/core";
 import { CountryAcfProps, Post } from "@/services/types/posts.dto";
@@ -23,13 +24,13 @@ import styles from "../../../styles/pages/home.module.scss";
 import { useRouter } from "next/router";
 import { IconAlertCircleFilled, IconInfoCircle } from "@tabler/icons-react";
 
-export default function CountryHome() {
+export default function CountryHome({ initialPost }: { initialPost: Post }) {
   const router = useRouter();
   const _postApiHelper = useMemo(() => new PostsApi(), []);
-  const [properties, setProperties] = useState<CountryAcfProps>();
+  const [properties, setProperties] = useState<CountryAcfProps>(initialPost.acf);
   const { setRegionName, setCountryName, globalConfig, countryName } =
     useContext(GlobalContext);
-  const [postProps, setPostProps] = useState<Post>();
+  const [postProps, setPostProps] = useState<Post>(initialPost);
   const [news, setNews] = useState<Array<Post>>([]);
   const [events, setEvents] = useState<Array<Post>>([]);
   const {
@@ -109,7 +110,7 @@ export default function CountryHome() {
         }
       }
     }
-  }, [setRegionName, region, setCountryName, country]);
+  }, [setRegionName, region, setCountryName, country, router.asPath]);
 
   useEffect(() => {
     getPageProperties();
@@ -118,7 +119,7 @@ export default function CountryHome() {
   return (
     <>
       <Head>
-        <title>{countryName ? `${countryName} - ` : ''}The WHO Traditional Medicine Global Library</title>
+        <title>{decodeHtmlEntities(postProps.title.rendered)} - The WHO Traditional Medicine Global Library</title>
       </Head>
       {postProps ? (
         <>
@@ -294,15 +295,8 @@ export default function CountryHome() {
           />
 
           <TrendingCarrocel
-            allFilter={
-              !properties?.rss_filter
-                ? country
-                  ? country.toString()
-                  : undefined
-                : undefined
-            }
             rssString={
-              properties?.rss_filter ? properties?.rss_filter : undefined
+              initialPost.acf?.rss_filter
             }
           />
 
@@ -353,3 +347,5 @@ export default function CountryHome() {
     </>
   );
 }
+
+export const getServerSideProps = countryPageProps;

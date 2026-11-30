@@ -126,7 +126,6 @@ export default function ThematicPage({ initialPost, initialChildren }: PostPageP
                 ? properties?.recent_literature_reviews_title
                 : "Recent literature reviews"
             }
-            allFilter={properties?.rss_filter}
             rssString={
               properties?.rss_filter ? properties?.rss_filter : undefined
             }

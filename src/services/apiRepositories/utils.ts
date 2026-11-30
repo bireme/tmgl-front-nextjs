@@ -1,3 +1,4 @@
+import { normalizeLanguage } from "@/helpers/language";
 import {
   Area,
   Country,
@@ -40,6 +41,16 @@ export function applyDefaultResourceFilters(
     .filter((q) => q.parameter.toLocaleLowerCase().trim() === "region")
     .map((q) => q.query);
 
+
+  const languageFilters = queryItems
+    .filter((q) => q.parameter.toLowerCase().trim() === "language")
+    .map((q) => normalizeLanguage(q.query));
+
+  if (languageFilters.length) {
+    orderedData = orderedData.filter((item) =>
+      item.languages?.some((language) => languageFilters.includes(normalizeLanguage(language)))
+    );
+  }
 
   // Apply all filters with AND logic between filter types
   // Each filter reduces the dataset further, creating an AND relationship

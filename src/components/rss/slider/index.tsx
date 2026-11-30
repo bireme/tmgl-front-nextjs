@@ -17,6 +17,7 @@ import { TrendingTopicSection } from "@/components/sections/topics";
 import { decodeHtmlEntities, capitalizeFirstLetter } from "@/helpers/stringhelper";
 import styles from "../../../styles/components/slider.module.scss";
 import { useRouter } from "next/router";
+import { useLiteratureReviews } from "@/hooks/useLiteratureReviews";
 
 export const TrendingSlider = () => {
   const [embla, setEmbla] = useState<any>(null);
@@ -113,41 +114,18 @@ export const TrendingSlider = () => {
 export const TrendingCarrocel = ({
   title,
   rssString,
-  allFilter,
   exploreAllLabel,
 }: {
   title?: string;
   rssString?: string;
-  allFilter?: string;
   exploreAllLabel?: string;
 }) => {
   const [setEmbla] = useState<any>(null);
-  const { globalConfig, regionName } = useContext(GlobalContext);
-  const [posts, setPosts] = useState<Array<ArticleDTO>>([]);
   const router = useRouter();
+  const posts = useLiteratureReviews(rssString, router.asPath);
 
-  const getTrendingTopics = useCallback(async () => {
-    let filter = rssString ? rssString : globalConfig?.acf.filter_rss;
-
-    if (regionName && !rssString) {
-      let regionalFilter = globalConfig?.acf.region_filters.filter(
-        (f) => f.region_prefix.toLowerCase() == regionName.toLowerCase()
-      );
-      if (regionalFilter)
-        if (regionalFilter.length > 0) {
-          filter = regionalFilter[0].region_filter;
-        }
-    }
-
-    if (globalConfig?.acf.filter_rss) {
-      const articlesResponse = await FetchRSSFeed(0, 10, 1, undefined, filter);
-      setPosts(articlesResponse);
-    }
-  }, [globalConfig?.acf.filter_rss, globalConfig?.acf.region_filters, regionName, rssString]);
-
-  useEffect(() => {
-    getTrendingTopics();
-  }, [getTrendingTopics, globalConfig]);
+  // A page-specific collection must have its own strategy and matching records.
+  if (!posts.length) return null;
 
   return (
     <div className={styles.CountryRss}>
@@ -194,17 +172,10 @@ export const TrendingCarrocel = ({
               gap={10}
               align={"center"}
               onClick={() => {
-                !rssString
-                  ? router.push(
-                      `/recent-literature-reviews${
-                        allFilter ? "?country=" + allFilter : ""
-                      }`
-                    )
-                  : router.push(
-                      `/recent-literature-reviews${
-                        rssString ? "?filter=" + encodeURI(rssString) : ""
-                      }`
-                    );
+                router.push({
+                  pathname: "/recent-literature-reviews",
+                  query: { filter: rssString },
+                });
               }}
               component="a"
               style={{ cursor: "pointer" }}

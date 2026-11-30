@@ -1,3 +1,4 @@
+import { languageLabel } from "@/helpers/language";
 import { Accordion, Button, Checkbox, Flex, Input } from "@mantine/core";
 import { useEffect, useState } from "react";
 
@@ -27,14 +28,25 @@ const removeDuplicateItems = (items: FilterOption[]): FilterOption[] => {
 export const DefaultFeedFilterComponent = ({
   applyFilters,
   apiResponse,
+  showLanguageFilter = false,
 }: {
   applyFilters: (q?: queryType[]) => void | Promise<void>;
   apiResponse: DefaultResourceDto;
+  showLanguageFilter?: boolean;
 }) => {
   return (
     <ResourceFilters
       callBack={applyFilters}
       filters={[
+        ...(showLanguageFilter ? [{
+          queryType: "language",
+          label: "Language",
+          items: (apiResponse.languageFilter || []).map((c) => ({
+            label: languageLabel(c.type),
+            ocorrences: c.count,
+            id: c.type,
+          })).sort((a, b) => a.label.localeCompare(b.label)),
+        }] : []),
         {
           queryType: "Region",
           label: "WHO Regions",

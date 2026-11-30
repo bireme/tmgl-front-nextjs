@@ -1,3 +1,4 @@
+import { postDescription } from "@/helpers/description";
 import { publishedPosts } from "@/server/wordpress";
 import { Button, Center, Container, Flex, Modal } from "@mantine/core";
 import { useCallback, useContext, useEffect, useState } from "react";
@@ -321,5 +322,5 @@ export default function Home({ initialAcf }: { initialAcf: HomeAcf }) {
 export async function getServerSideProps() {
   const posts = await publishedPosts("pages", undefined, { slug: "home-global" });
   if (!posts[0]) throw new Error("Global homepage configuration is missing");
-  return { props: { initialAcf: posts[0].acf } };
+  return { props: { initialAcf: posts[0].acf, seoDescription: postDescription(posts[0]) } };
 }

@@ -38,6 +38,12 @@ async function audit(input) {
     const links = [...head.matchAll(/<link\b[^>]*>/gi)].map((m) => attrs(m[0]));
     const canonicals = links.filter((tag) => tag.rel === 'canonical').map((tag) => tag.href);
     const meta = [...head.matchAll(/<meta\b[^>]*>/gi)].map((m) => attrs(m[0]));
+    const descriptions = meta.filter((tag) => tag.name === 'description').map((tag) => tag.content || '');
+    if (descriptions.length !== 1 || !descriptions[0].trim()) issues.push('Missing, empty, or multiple meta descriptions');
+    for (const [attribute, name] of [['property', 'og:description'], ['name', 'twitter:description']]) {
+      const values = meta.filter((tag) => tag[attribute] === name);
+      if (values.length !== 1 || values[0].content !== descriptions[0]) issues.push(`Missing, multiple, or inconsistent ${name}`);
+    }
     if (response.status !== 200) issues.push(`HTTP ${response.status}`);
     if (canonicals.length !== 1 || canonicals[0] !== expected.href) issues.push('Missing, multiple, or non-self canonical');
     if (meta.some((tag) => /^(robots|googlebot)$/i.test(tag.name || '') && /noindex/i.test(tag.content || '')) || /noindex/i.test(response.headers.get('x-robots-tag') || '')) issues.push('noindex');
@@ -46,14 +52,25 @@ async function audit(input) {
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
     const headings = [...visible.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);
     if (!headings.length) issues.push('Missing rendered h1');
-    return { url: expected.href, status: response.status, location: response.headers.get('location'), canonicals, headings, issues };
+    return { url: expected.href, status: response.status, location: response.headers.get('location'), canonicals, descriptions, headings, issues };
   } catch (error) { return { url: expected.href, issues: [error.message] }; }
 }
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (queue.length) results.push(await audit(queue.shift()));
 }));
 results.sort((a, b) => a.url.localeCompare(b.url));
-const report = { checkedAt: new Date().toISOString(), origin, canonicalOrigin, sitemapCount: locations.length, checked: results.length, failures: results.filter((r) => r.issues.length).length, sitemapIssues, results };
+const descriptionUrls = new Map();
+for (const result of results) {
+  const description = result.descriptions?.[0];
+  if (!description) continue;
+  const urls = descriptionUrls.get(description) || [];
+  urls.push(result.url);
+  descriptionUrls.set(description, urls);
+}
+// Duplicates are editorial review warnings: translated/filtered pages may share text.
+const duplicateDescriptions = [...descriptionUrls].filter(([, urls]) => urls.length > 1)
+  .map(([description, urls]) => ({ description, urls }));
+const report = { checkedAt: new Date().toISOString(), origin, canonicalOrigin, sitemapCount: locations.length, checked: results.length, failures: results.filter((r) => r.issues.length).length, sitemapIssues, duplicateDescriptions, results };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ checked: report.checked, failures: report.failures, sitemapIssues, output }, null, 2));
 process.exitCode = report.failures || sitemapIssues.length ? 1 : 0;

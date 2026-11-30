@@ -15,6 +15,152 @@ function load(file, mocks = {}) {
   return loadedModule.exports;
 }
 const seo = { ...load('src/helpers/seo.ts'), IS_PRODUCTION: true };
+const descriptions = load('src/helpers/description.ts');
+
+test('CMS descriptions prefer ACF, then WP metadata, then excerpts and page content', () => {
+  const post = {
+    acf: { description: '<p>Regional research &amp; evidence</p>' },
+    yoast_head_json: { description: 'WP SEO description' },
+    excerpt: { rendered: '<p>Post excerpt</p>' },
+    content: { rendered: '<p>Page content</p>' },
+  };
+  assert.equal(descriptions.postDescription(post), 'Regional research & evidence');
+  post.acf.description = '<p> &nbsp; </p>';
+  assert.equal(descriptions.postDescription(post), 'WP SEO description');
+  delete post.yoast_head_json;
+  assert.equal(descriptions.postDescription(post), 'Post excerpt');
+  post.excerpt.rendered = '';
+  assert.equal(descriptions.postDescription(post), 'Page content');
+  assert.equal(descriptions.postDescription({ acf: { search: { subtitle: 'Regional home' } } }), 'Regional home');
+  assert.equal(descriptions.postDescription({ acf: { content: '<p>Country profile</p>' } }), 'Country profile');
+  assert.equal(descriptions.postDescription({ meta: { rank_math_description: 'WP metadata' } }), 'WP metadata');
+  assert.equal(descriptions.descriptionText('<script>alert(1)</script><p>Research</p>\n<p>&quot;Evidence&quot;</p>'), 'Research "Evidence"');
+  for (const value of [undefined, false, {}, [], 42]) assert.equal(descriptions.descriptionText(value), '');
+});
+
+test('page metadata is resolved from server props for homes, posts, countries and resource details', () => {
+  assert.equal(descriptions.pageDescription({ seoDescription: '<p>Collection</p>' }), 'Collection');
+  assert.equal(descriptions.pageDescription({ initialPost: { excerpt: { rendered: 'Country summary' } } }), 'Country summary');
+  assert.equal(descriptions.pageDescription({ initialAcf: { search: { subtitle: 'Home summary' } } }), 'Home summary');
+  assert.equal(descriptions.pageDescription({ initialItem: { excerpt: 'Resource abstract' } }), 'Resource abstract');
+  assert.equal(descriptions.pageDescription({}), descriptions.DEFAULT_DESCRIPTION);
+});
+
+test('missing or malformed country SEO fields safely fall back to content or the institutional description', () => {
+  for (const acf of [undefined, null, false, '', [], {}, {
+    description: null, subtitle: false, search: null, content: [],
+  }, {
+    description: {}, subtitle: 42, search: { subtitle: [] }, content: false,
+  }]) {
+    const initialPost = {
+      acf, meta: null, yoast_head_json: false, excerpt: null,
+      content: { rendered: '<p>Country profile &amp; research</p>' },
+    };
+    assert.equal(descriptions.pageDescription({ initialPost }), 'Country profile & research');
+    delete initialPost.content;
+    assert.equal(descriptions.pageDescription({ initialPost }), descriptions.DEFAULT_DESCRIPTION);
+  }
+  for (const initialPost of [undefined, null, false, {}, { acf: { content: '<p>&nbsp;</p>' } }]) {
+    assert.equal(descriptions.pageDescription({ initialPost }), descriptions.DEFAULT_DESCRIPTION);
+  }
+  // Actual countries expose acf.content without the optional ACF SEO fields.
+  assert.equal(descriptions.pageDescription({ initialPost: {
+    acf: { content: '<p>Country profile</p>' }, excerpt: { rendered: '' },
+  } }), 'Country profile');
+});
+
+test('application emits all three descriptions in server-rendered HTML without browser effects', () => {
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const empty = () => null;
+  const children = ({ children }) => children;
+  const router = { pathname: '/[region]', asPath: '/afro' };
+  const { default: App } = load('src/pages/_app.tsx', {
+    '@mantine/core/styles.css': {}, '@mantine/dates/styles.css': {},
+    '@mantine/carousel/styles.css': {}, '../styles/custom-global.scss': {},
+    '@mantine/core': { Button: empty, MantineProvider: children, Modal: empty },
+    '@/components/layout/footer': { FooterLayout: empty },
+    '@/contexts/GlobalConfigLoader': { GlobalConfigLoader: empty },
+    '@/contexts/globalContext': { GlobalProvider: children },
+    '@/components/gpt': { GptWidget: empty },
+    '@/components/layout/header': { HeaderLayout: empty },
+    '@/components/layout/skip-link': { SkipLink: empty },
+    '@styles/mantine-theme': { mantineTheme: {} },
+    '@/helpers/seo': seo, '@/helpers/description': descriptions,
+    'next/router': { useRouter: () => router },
+    'next/head': ({ children }) => React.createElement('head', null, children),
+  });
+  for (const pageProps of [
+    { seoDescription: 'Regional evidence & research' },
+    { initialPost: { excerpt: { rendered: '<p>Country evidence &amp; research</p>' } } },
+    { seoDescription: 'Journal collection' },
+    { initialPost: { acf: { content: '<p>Country profile</p>' } } },
+    { initialPost: {} },
+    { initialPost: { acf: null, meta: null, excerpt: null, content: null } },
+    { initialPost: { acf: false, yoast_head_json: false, excerpt: false } },
+    { initialPost: { acf: { description: {}, subtitle: [], search: null, content: 42 } } },
+    {},
+  ]) {
+    const html = renderToStaticMarkup(React.createElement(App, { Component: empty, pageProps }));
+    const expected = descriptions.pageDescription(pageProps).replace(/&/g, '&amp;');
+    for (const attr of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+      assert.ok(html.includes(`${attr} content="${expected}"`), html);
+    }
+    assert.equal((html.match(/name="description"/g) || []).length, 1);
+  }
+});
+
+test('collection metadata loads ACF on the server and falls back to the WP page only when empty', async () => {
+  const pageRequests = [];
+  let acf = { journals_description: '<p>Journal collection &amp; sources</p>' };
+  const collections = load('src/server/collectionMetadata.ts', {
+    '@/helpers/description': descriptions,
+    '@/server/wordpress': {
+      wordpressApi: () => ({ get: async () => ({ data: { acf } }) }),
+      publishedPosts: async (...args) => {
+        pageRequests.push(args);
+        return [{ yoast_head_json: { description: 'WP collection summary' } }];
+      },
+    },
+  });
+  const result = await collections.collectionPageProps('journals')({});
+  assert.deepEqual(result, { props: { seoDescription: 'Journal collection & sources' } });
+  assert.equal(pageRequests.length, 0);
+  acf = { journals_description: ' ' };
+  assert.equal(await collections.collectionDescription('journals'), 'WP collection summary');
+  assert.deepEqual(pageRequests, [['pages', undefined, { slug: 'journals' }]]);
+  assert.equal(Object.keys(collections.collectionDescriptionFields).length, 12);
+});
+
+test('collection pages still render metadata when ACF fields and fallback WP pages are absent', async () => {
+  for (const data of [undefined, null, {}, { acf: null }, { acf: false }, { acf: {} }, {
+    acf: { journals_description: { unexpected: 'object' } },
+  }]) {
+    const collections = load('src/server/collectionMetadata.ts', {
+      '@/helpers/description': descriptions,
+      '@/server/wordpress': {
+        wordpressApi: () => ({ get: async () => ({ data }) }),
+        publishedPosts: async () => [],
+      },
+    });
+    const result = await collections.collectionPageProps('journals')({});
+    assert.deepEqual(result, { props: { seoDescription: '' } });
+    assert.equal(descriptions.pageDescription(result.props), descriptions.DEFAULT_DESCRIPTION);
+  }
+});
+
+test('thematic collection reads the field exposed by the CMS options endpoint', async () => {
+  const collections = load('src/server/collectionMetadata.ts', {
+    '@/helpers/description': descriptions,
+    '@/server/wordpress': {
+      wordpressApi: () => ({ get: async () => ({ data: {
+        acf: { thematic_page_description: '<p>Thematic collection</p>' },
+      } }) }),
+      publishedPosts: async () => { throw new Error('Valid CMS description must not need a fallback request'); },
+    },
+  });
+  assert.equal(await collections.collectionDescription('thematic-page'), 'Thematic collection');
+});
 
 test('canonical and links consolidate home aliases, slash, tracking, and preserve external links', () => {
   assert.equal(seo.canonicalUrl('/dimensions/research-evidence/?utm_source=test#tab'), `${seo.SITE_ORIGIN}/dimensions/research-evidence`);
@@ -178,7 +324,9 @@ test('resource details render upstream data in serializable server props; confir
   const previous = [process.env.BVSALUD_URL, process.env.BVSALUD_API_KEY];
   process.env.BVSALUD_URL = 'https://bvs.example/';
   process.env.BVSALUD_API_KEY = 'encrypted-test-key';
-  const utils = load('src/services/apiRepositories/utils.ts');
+  const utils = load('src/services/apiRepositories/utils.ts', {
+    '@/helpers/language': load('src/helpers/language.ts'),
+  });
   const resources = (get) => load('src/server/resources.ts', {
     axios: { create: () => ({ get }), isAxiosError: (e) => e.isAxiosError === true },
     '@/helpers/crypto': { decryptFromEnv: () => 'test-key' },

@@ -1,3 +1,4 @@
+import { postDescription } from "@/helpers/description";
 import type { GetServerSideProps } from "next";
 import { publishedPosts, publishedRegions } from "@/server/wordpress";
 import { Button, Center, Container, Flex } from "@mantine/core";
@@ -58,6 +59,7 @@ export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
       <div>
         {acf ? (
           <>
+            <RegionalCountries acf={acf} region={region?.toString() || ""} />
             {acf?.resources?.length > 0 ? (
               <ImageSection>
                 <Container
@@ -87,7 +89,6 @@ export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
             ) : (
               <></>
             )}
-            <RegionalCountries acf={acf} region={region?.toString() || ""} />
             {acf.collaboration_network_items?.length > 0 && (
               <div className={styles.CollaborationNetworkContainer}>
                 <Container size={"xl"} py={20}>
@@ -161,17 +162,14 @@ export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
                 <NewsSection
                   excludedTagIds={[globalConfig.acf.thematic_page_tag || 0]}
                   region={region.toString()}
-                  title={"News from WHO"}
+                  title={
+                    ["amro", "americas"].includes(region.toString().toLowerCase())
+                      ? "News from PAHO"
+                      : "News from WHO"
+                  }
                 />
               )}
-              {!isEmro && <NewsletterSection />}
             </div>
-            {!isEmro && (
-              <>
-                <br />
-                <br />
-              </>
-            )}
             {acf?.manual_media && acf.manual_media.length > 0 ? (
               <div style={{ float: "left", width: "100%" }}>
                 <FixedRelatedVideosSection
@@ -207,11 +205,9 @@ export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
             ) : (
               <></>
             )}
-            {isEmro && (
-              <div className={styles.EmroNewsletter}>
-                <NewsletterSection />
-              </div>
-            )}
+            <div className={styles.RegionalNewsletter}>
+              <NewsletterSection />
+            </div>
           </>
         ) : (
           <></>
@@ -228,5 +224,5 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   if (!regions.some(({ slug }) => slug === region)) return { notFound: true };
   const posts = await publishedPosts("pages", region, { slug: "home" });
   if (!posts[0]) return { notFound: true };
-  return { props: { initialAcf: posts[0].acf } };
+  return { props: { initialAcf: posts[0].acf, seoDescription: postDescription(posts[0]) } };
 };

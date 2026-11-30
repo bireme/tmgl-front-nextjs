@@ -1,3 +1,4 @@
+import { repositoryQuery } from "./resourceCollection";
 import {
   EvidenceMapItemDto,
   EvidenceMapsServiceDto,
@@ -287,37 +288,32 @@ export class LisService {
     let query = undefined;
     let q = undefined;
 
-    query = `thematic_area:"${
-      baseFilter ? baseFilter : "TMGL"
-    }"-thematic_area:"GTMSummit"-thematic_area:"TMGL-EV"${
-      source_type ? `source_type:"${source_type}"` : ""
-    }${and ? "&" : ""}${
-      queryItems
-        ? queryItems
-            .map((k) => {
-              return `${k.parameter}:"${k.query.replace('"', "")}"`;
-            })
-            .join("&")
-        : ""
-    }`;
+    const area = baseFilter || "TMGL";
+    const filters = [`thematic_area:"${area}"`];
+    // Summit resources must not exclude their own thematic area.
+    if (area === "TMGL") filters.push('-thematic_area:"GTMSummit"', '-thematic_area:"TMGL-EV"');
+    if (source_type) filters.push(`source_type:"${source_type}"`);
+    query = repositoryQuery(filters.join(" AND "), queryItems);
     q = "*:*";
     const { data } = await axios.post<RepositoryApiResponse>(
+      // resource/v1 is the verified LIS search index used by this portal.
       `/api/evidencemaps`,
       {
         query,
         count,
         start,
         q,
+        lang,
       }
     );
     if (data) {
       return {
         data: data.data.diaServerResponse[0].response.docs.map((d) => {
           return {
-            excerpt: d.abstract,
+            excerpt: d.abstract || "",
             id: d.id,
-            link: d.link[0],
-            title: d.title,
+            link: d.link?.[0] || "",
+            title: d.title || "",
             country: d.publication_country
               ? parseMultLangStringAttr(
                   d.publication_country[0]

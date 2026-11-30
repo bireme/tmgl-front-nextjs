@@ -152,7 +152,7 @@ const ThumbnailContent = ({
     if (typeof thumb !== "string") return false;
 
     const url = thumb.split("?")[0].toLowerCase();
-    return /\.(jpg|jpeg|png|gif|bmp|webp|svg)$/.test(url);
+    return url === "/api/pdf-image" || /\.(jpg|jpeg|png|gif|bmp|webp|svg)$/.test(url);
   };
 
   const isVideo = (thumb: string | string[]): boolean => {

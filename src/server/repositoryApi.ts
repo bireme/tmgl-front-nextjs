@@ -16,6 +16,7 @@ type RepositoryOptions = { baseEnv?: string; endpoint?: string; keyEnv?: string;
 
 export function repositoryHandler(options: RepositoryOptions) {
   return apiHandler(["POST"], async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
     const params = input.parse(req.body);
     if (params.id !== undefined && !options.items) throw new ApiError(400, "INVALID_INPUT", "We couldn't find this content. Please return to the list and try again.");
     const base = requiredEnv(options.baseEnv || "BVSALUD_URL");

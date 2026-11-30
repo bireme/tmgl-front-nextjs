@@ -22,12 +22,10 @@ export async function FetchRSSFeed(
         filter: normalizeFilter(filter),
       },
     });
-    let feedItems = response.data.rss.channel.item || [];
-
-    if (feedItems.length === 0) {
-      feedItems.push(response.data.rss.channel);
-    }
-    return feedItems;
+    // xml2js returns an object for one item and an array for multiple items.
+    // Channel metadata is never an article, including when the feed is empty.
+    const items = response.data?.rss?.channel?.item;
+    return items ? (Array.isArray(items) ? items : [items]) : [];
   } catch (error) {
     console.error("Error while searching RSS FEED by Client Service:", error);
     throw new Error("Error while searching RSS FEED by Client Service");

@@ -14,6 +14,7 @@ import { GlobalProvider } from "@/contexts/globalContext";
 import { GptWidget } from "@/components/gpt";
 import { HeaderLayout } from "@/components/layout/header";
 import Head from "next/head";
+import { pageDescription } from "@/helpers/description";
 import { IS_PRODUCTION, canonicalUrl, isIndexablePath } from "@/helpers/seo";
 import { SkipLink } from "@/components/layout/skip-link";
 import { mantineTheme } from "@styles/mantine-theme";
@@ -22,6 +23,7 @@ import { useRouter } from "next/router";
 export default function App({ Component, pageProps }: AppProps) {
   const [warningModal, setWarningModal] = useState(false);
   const router = useRouter();
+  const description = pageDescription(pageProps);
   const isErrorPage = ["/404", "/500", "/_error"].includes(router.pathname);
   const handleAgreeWarning = () => {
     setWarningModal(false);
@@ -49,7 +51,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta
           key="description"
           name="description"
-          content="The WHO Traditional Medicine Global Library (TMGL) is a comprehensive digital resource for traditional medicine information, research, and evidence from around the world."
+          content={description}
         />
         <meta key="og:type" property="og:type" content="website" />
         <meta
@@ -60,7 +62,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta
           key="og:description"
           property="og:description"
-          content="The WHO Traditional Medicine Global Library (TMGL) is a comprehensive digital resource for traditional medicine information, research, and evidence from around the world."
+          content={description}
         />
         <meta key="og:image" property="og:image" content="/og-image.png" />
         <meta property="og:site_name" content="TMGL - WHO" />
@@ -73,7 +75,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta
           key="twitter:description"
           name="twitter:description"
-          content="The WHO Traditional Medicine Global Library (TMGL) is a comprehensive digital resource for traditional medicine information, research, and evidence from around the world."
+          content={description}
         />
         <meta key="twitter:image" name="twitter:image" content="/og-image.png" />
       </Head>

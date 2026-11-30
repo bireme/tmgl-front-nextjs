@@ -30,6 +30,7 @@ export const RegulationsAndPolicesFeed = ({
 }) => {
   const { globalConfig, language } = useContext(GlobalContext);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const _service = useMemo(() => new RegulationsAndPolicesService(), []);
   const count = 12;
   const [page, setPage] = useState<number>(0);
@@ -45,6 +46,7 @@ export const RegulationsAndPolicesFeed = ({
   }, []);
   const getRegulationsAndPolicies = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const response = await _service.getResources(
         count,
@@ -66,7 +68,11 @@ export const RegulationsAndPolicesFeed = ({
           region
         );
       }
-    } catch (error) {
+    } catch {
+      setLoadError(true);
+      setItems([]);
+      setApiResponse(undefined);
+      setTotalPages(1);
     }
     setLoading(false);
   }, [_service, applyFilters, country, filter, initialFilterDone, language, page, region, thematicArea]);
@@ -78,12 +84,19 @@ export const RegulationsAndPolicesFeed = ({
   return (
     <>
       <LoadingOverlay visible={loading} style={{ position: "fixed" }} />
+      {loadError && (
+        <Center role="alert" style={{ gap: 12 }}>
+          <span>We could not load this collection. Please try again.</span>
+          <button type="button" onClick={getRegulationsAndPolicies}>Try again</button>
+        </Center>
+      )}
       <Grid>
         <Grid.Col span={{ md: 3, base: 12 }} order={{ base: 2, sm: 1 }}>
           {apiResponse ? (
             <DefaultFeedFilterComponent
               applyFilters={applyFilters}
               apiResponse={apiResponse}
+              showLanguageFilter
             />
           ) : (
             <></>

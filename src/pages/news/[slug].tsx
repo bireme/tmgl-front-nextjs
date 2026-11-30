@@ -1,3 +1,4 @@
+import { postDescription } from "@/helpers/description";
 import { useMemo, useCallback, useContext, useEffect, useState } from "react";
 import { Badge, Container, Flex, LoadingOverlay } from "@mantine/core";
 import { GetServerSideProps } from "next";
@@ -6,7 +7,6 @@ import {
   countWords,
   decodeHtmlEntities,
   extimateTime,
-  removeHTMLTagsAndLimit,
 } from "@/helpers/stringhelper";
 import moment, { lang } from "moment";
 
@@ -59,10 +59,7 @@ export default function News({ initialPost }: NewsPageProps) {
   const subtitle = newsAcf?.subtitle?.trim()
     ? newsAcf.subtitle
     : post?.excerpt.rendered || "";
-  const shareDescription = removeHTMLTagsAndLimit(
-    decodeHtmlEntities(subtitle),
-    200
-  );
+  const shareDescription = postDescription(post);
   const shareImage = post ? _api.findFeaturedMedia(post, "full") : "";
 
   const tagColors = {

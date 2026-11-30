@@ -1,3 +1,4 @@
+import { collectionPageProps } from "@/server/collectionMetadata";
 import { BreadCrumbs } from "@/components/breadcrumbs";
 import { Container, Flex } from "@mantine/core";
 import { IconLayoutGrid, IconLayoutList } from "@tabler/icons-react";
@@ -65,3 +66,5 @@ export default function FeaturedStories() {
     </>
   );
 }
+
+export const getServerSideProps = collectionPageProps("featured-stories");
