@@ -1,6 +1,8 @@
 import { languageLabel } from "@/helpers/language";
+import { GlobalContext } from "@/contexts/globalContext";
+import { mapJoinedMultLangArrayToFilterItem } from "@/services/apiRepositories/utils";
 import { Accordion, Button, Checkbox, Flex, Input } from "@mantine/core";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 import { DefaultResourceDto } from "@/services/types/defaultResource";
 import { queryType } from "@/services/types/resources";
@@ -34,6 +36,8 @@ export const DefaultFeedFilterComponent = ({
   apiResponse: DefaultResourceDto;
   showLanguageFilter?: boolean;
 }) => {
+  const { language } = useContext(GlobalContext);
+
   return (
     <ResourceFilters
       callBack={applyFilters}
@@ -42,7 +46,9 @@ export const DefaultFeedFilterComponent = ({
           queryType: "language",
           label: "Language",
           items: (apiResponse.languageFilter || []).map((c) => ({
-            label: languageLabel(c.type),
+            label: mapJoinedMultLangArrayToFilterItem([[c.type, c.count]], language)[0]?.type
+              || mapJoinedMultLangArrayToFilterItem([[c.type, c.count]], "en")[0]?.type
+              || languageLabel(c.type),
             ocorrences: c.count,
             id: c.type,
           })).sort((a, b) => a.label.localeCompare(b.label)),
