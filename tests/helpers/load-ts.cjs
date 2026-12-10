@@ -15,8 +15,14 @@ exports.loader = function loader(mocks = {}) {
     }).outputText;
     const requireLocal = (name) => {
       if (Object.hasOwn(mocks, name)) return mocks[name];
-      if (name.startsWith('@/')) return load(path.join('src', name.slice(2)) + '.ts');
-      if (name.startsWith('.')) return load(path.resolve(path.dirname(absolute), name) + '.ts');
+      if (/\.(css|scss)$/.test(name)) return { __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) };
+      if (name.startsWith('@/') || name.startsWith('.')) {
+        const base = name.startsWith('@/') ? path.resolve('src', name.slice(2)) : path.resolve(path.dirname(absolute), name);
+        if (base.endsWith('.json')) return require(base);
+        const target = [base, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts'), path.join(base, 'index.tsx')].find((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile());
+        if (!target) throw new Error(`Cannot resolve ${name} from ${absolute}`);
+        return load(target);
+      }
       return require(name);
     };
     new Function('require', 'module', 'exports', code)(requireLocal, loaded, loaded.exports);

@@ -1,0 +1,2493 @@
+[
+  {
+    "key": "group_tmgl_page_builder",
+    "title": "TMGL Page Builder (optional)",
+    "fields": [
+      {
+        "key": "field_tmgl_pb_editor_tmgl_builder_enabled",
+        "name": "tmgl_builder_enabled",
+        "label": "Enable block composition",
+        "type": "true_false",
+        "ui": 1,
+        "default_value": 0,
+        "instructions": "For published pages in the global WordPress, enables /portal/<page-slug>. Add and drag components below to set their display order. Existing page URLs and other templates remain unchanged."
+      },
+      {
+        "key": "field_tmgl_pb_editor_page_components",
+        "name": "page_components",
+        "label": "Page components",
+        "type": "flexible_content",
+        "layouts": {
+          "layout_tmgl_pb_hero": {
+            "key": "layout_tmgl_pb_hero",
+            "name": "hero",
+            "label": "Hero / banner",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_hero_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_hero_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_hero_description",
+                "name": "description",
+                "label": "Subtitle / description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_hero_hero_layout",
+                "name": "hero_layout",
+                "label": "Hero Layout",
+                "type": "select",
+                "choices": {
+                  "standard": "Standard hero",
+                  "compact_search": "Compact hero with iAHx search"
+                },
+                "default_value": "standard",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_hero_background_image",
+                "name": "background_image",
+                "label": "Background Image",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all"
+              },
+              {
+                "key": "field_tmgl_pb_hero_image",
+                "name": "image",
+                "label": "Image",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all"
+              },
+              {
+                "key": "field_tmgl_pb_hero_ctas",
+                "name": "ctas",
+                "label": "Ctas",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_hero_ctas_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_hero_ctas_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_hero_hero_height",
+                "name": "hero_height",
+                "label": "Hero Height",
+                "type": "number",
+                "min": 240,
+                "max": 600,
+                "default_value": 360,
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_hero_hero_layout",
+                      "operator": "==",
+                      "value": "compact_search"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_hero_search_url",
+                "name": "search_url",
+                "label": "Search Url",
+                "type": "text",
+                "instructions": "Optional iAHx search URL. Empty uses the TMGL BASE_SEARCH_URL. Existing URL parameters are preserved.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_hero_hero_layout",
+                      "operator": "==",
+                      "value": "compact_search"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_hero_search_query",
+                "name": "search_query",
+                "label": "Search Query",
+                "type": "text",
+                "instructions": "Optional fixed query combined with the user search using AND.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_hero_hero_layout",
+                      "operator": "==",
+                      "value": "compact_search"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_hero_search_links",
+                "name": "search_links",
+                "label": "Search Links",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_hero_search_links_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_hero_search_links_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ],
+                "instructions": "Links below search. Empty uses Advanced search and Subject Headings.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_hero_hero_layout",
+                      "operator": "==",
+                      "value": "compact_search"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_infographic": {
+            "key": "layout_tmgl_pb_infographic",
+            "name": "infographic",
+            "label": "Infographic",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_infographic_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_infographic_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_infographic_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_infographic_image",
+                "name": "image",
+                "label": "Image",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_infographic_image_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_image_alt",
+                    "name": "alt",
+                    "label": "Alt",
+                    "type": "text",
+                    "instructions": "Describe the image for screen readers."
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_image_caption",
+                    "name": "caption",
+                    "label": "Caption",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_infographic_component_layout",
+                "name": "component_layout",
+                "label": "Component Layout",
+                "type": "select",
+                "choices": {
+                  "full": "Full width",
+                  "image-left": "Align left",
+                  "image-right": "Align right"
+                },
+                "default_value": "full",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_infographic_hotspots",
+                "name": "hotspots",
+                "label": "Hotspots",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_infographic_hotspots_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text",
+                    "required": 1
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_hotspots_description",
+                    "name": "description",
+                    "label": "Description",
+                    "type": "textarea"
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_hotspots_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_hotspots_x",
+                    "name": "x",
+                    "label": "X",
+                    "type": "number",
+                    "min": 0,
+                    "max": 100,
+                    "step": "any",
+                    "required": 1,
+                    "instructions": "Horizontal coordinate as a percentage of image width."
+                  },
+                  {
+                    "key": "field_tmgl_pb_infographic_hotspots_y",
+                    "name": "y",
+                    "label": "Y",
+                    "type": "number",
+                    "min": 0,
+                    "max": 100,
+                    "step": "any",
+                    "required": 1,
+                    "instructions": "Vertical coordinate as a percentage of image height."
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_feature_cards": {
+            "key": "layout_tmgl_pb_feature_cards",
+            "name": "feature_cards",
+            "label": "Feature cards",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_feature_cards_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_feature_cards_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_feature_cards_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_feature_cards_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_feature_cards_items_title",
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_feature_cards_items_description",
+                    "name": "description",
+                    "label": "Description",
+                    "type": "textarea"
+                  },
+                  {
+                    "key": "field_tmgl_pb_feature_cards_items_image",
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_feature_cards_items_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  },
+                  {
+                    "key": "field_tmgl_pb_feature_cards_items_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_multi_card_block": {
+            "key": "layout_tmgl_pb_multi_card_block",
+            "name": "multi_card_block",
+            "label": "Multiple cards",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_multi_card_block_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_information_source",
+                "name": "information_source",
+                "label": "Information Source",
+                "type": "select",
+                "choices": {
+                  "posts": "News",
+                  "featured_stories": "Featured stories",
+                  "event": "WordPress events",
+                  "thematic-pages": "Thematic pages",
+                  "dimensions": "Dimensions",
+                  "rss": "Recent literature reviews (RSS)",
+                  "evidence_maps": "Evidence maps",
+                  "journals": "Journals",
+                  "multimedia": "Multimedia",
+                  "lis": "Databases and repositories (LIS)",
+                  "direve": "Events (DIREVE)",
+                  "regulations": "Regulations and policies",
+                  "global_summit": "Global Summit"
+                },
+                "default_value": "posts",
+                "return_format": "value",
+                "required": 1
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_card_amount",
+                "name": "card_amount",
+                "label": "Card Amount",
+                "type": "number",
+                "default_value": 3,
+                "min": 1,
+                "max": 24
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_cards_layout",
+                "name": "cards_layout",
+                "label": "Cards Layout",
+                "type": "select",
+                "choices": {
+                  "grid": "Grid",
+                  "carousel": "Carousel",
+                  "featured": "Featured"
+                },
+                "default_value": "grid",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_language",
+                "name": "language",
+                "label": "Language",
+                "type": "text",
+                "instructions": "Optional language code. Empty inherits the page language."
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_region",
+                "name": "region",
+                "label": "Region",
+                "type": "text",
+                "instructions": "Optional WordPress instance slug. Empty inherits the page region.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_country",
+                "name": "country",
+                "label": "Country",
+                "type": "text",
+                "instructions": "Optional country taxonomy slug. Empty inherits the page country.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_tags",
+                "name": "tags",
+                "label": "Tags",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_tags_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_categories",
+                "name": "categories",
+                "label": "Categories",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_categories_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_selected_ids",
+                "name": "selected_ids",
+                "label": "Selected Ids",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_selected_ids_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_order",
+                "name": "order",
+                "label": "Order",
+                "type": "select",
+                "choices": {
+                  "desc": "Descending",
+                  "asc": "Ascending"
+                },
+                "default_value": "desc",
+                "return_format": "value",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_orderby",
+                "name": "orderby",
+                "label": "Orderby",
+                "type": "select",
+                "choices": {
+                  "date": "Date",
+                  "title": "Title",
+                  "include": "Selection order (requires selected IDs)"
+                },
+                "default_value": "date",
+                "return_format": "value",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_filters",
+                "name": "filters",
+                "label": "Filters",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_filters_parameter",
+                    "name": "parameter",
+                    "label": "Parameter",
+                    "type": "text",
+                    "required": 1,
+                    "instructions": "Use a filter supported by the selected TMGL source."
+                  },
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_filters_query",
+                    "name": "query",
+                    "label": "Query",
+                    "type": "text",
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "evidence_maps"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "journals"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "multimedia"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "lis"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "direve"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "regulations"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "global_summit"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_rss_query",
+                "name": "rss_query",
+                "label": "Rss Query",
+                "type": "text",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "rss"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_filter_rss",
+                "name": "filter_rss",
+                "label": "Filter Rss",
+                "type": "textarea",
+                "instructions": "Saved query string, matching the existing TMGL RSS strategy. Empty inherits the supplied page RSS filter.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_multi_card_block_information_source",
+                      "operator": "==",
+                      "value": "rss"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_multi_card_block_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_cards_columns",
+                "name": "cards_columns",
+                "label": "Cards Columns",
+                "type": "select",
+                "choices": {
+                  "1": "One",
+                  "2": "Two",
+                  "3": "Three",
+                  "4": "Four"
+                },
+                "default_value": "3",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_section_layout",
+                "name": "section_layout",
+                "label": "Section Layout",
+                "type": "select",
+                "choices": {
+                  "standard": "Standard",
+                  "sidebar_carousel": "Text on the left + carousel on the right"
+                },
+                "default_value": "standard",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_multi_card_block_background_color",
+                "name": "background_color",
+                "label": "Background Color",
+                "type": "color_picker",
+                "instructions": "Optional section background color."
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_single_card_block": {
+            "key": "layout_tmgl_pb_single_card_block",
+            "name": "single_card_block",
+            "label": "Single card",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_single_card_block_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_information_source",
+                "name": "information_source",
+                "label": "Information Source",
+                "type": "select",
+                "choices": {
+                  "posts": "News",
+                  "featured_stories": "Featured stories",
+                  "event": "WordPress events",
+                  "thematic-pages": "Thematic pages",
+                  "dimensions": "Dimensions",
+                  "rss": "Recent literature reviews (RSS)",
+                  "evidence_maps": "Evidence maps",
+                  "journals": "Journals",
+                  "multimedia": "Multimedia",
+                  "lis": "Databases and repositories (LIS)",
+                  "direve": "Events (DIREVE)",
+                  "regulations": "Regulations and policies",
+                  "global_summit": "Global Summit"
+                },
+                "default_value": "posts",
+                "return_format": "value",
+                "required": 1
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_language",
+                "name": "language",
+                "label": "Language",
+                "type": "text",
+                "instructions": "Optional language code. Empty inherits the page language."
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_region",
+                "name": "region",
+                "label": "Region",
+                "type": "text",
+                "instructions": "Optional WordPress instance slug. Empty inherits the page region.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_country",
+                "name": "country",
+                "label": "Country",
+                "type": "text",
+                "instructions": "Optional country taxonomy slug. Empty inherits the page country.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_tags",
+                "name": "tags",
+                "label": "Tags",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_single_card_block_tags_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_categories",
+                "name": "categories",
+                "label": "Categories",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_single_card_block_categories_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_selected_ids",
+                "name": "selected_ids",
+                "label": "Selected Ids",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_single_card_block_selected_ids_id",
+                    "name": "id",
+                    "label": "Id",
+                    "type": "number",
+                    "min": 1,
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_order",
+                "name": "order",
+                "label": "Order",
+                "type": "select",
+                "choices": {
+                  "desc": "Descending",
+                  "asc": "Ascending"
+                },
+                "default_value": "desc",
+                "return_format": "value",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_orderby",
+                "name": "orderby",
+                "label": "Orderby",
+                "type": "select",
+                "choices": {
+                  "date": "Date",
+                  "title": "Title",
+                  "include": "Selection order (requires selected IDs)"
+                },
+                "default_value": "date",
+                "return_format": "value",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "posts"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "featured_stories"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "event"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "thematic-pages"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "dimensions"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_filters",
+                "name": "filters",
+                "label": "Filters",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_single_card_block_filters_parameter",
+                    "name": "parameter",
+                    "label": "Parameter",
+                    "type": "text",
+                    "required": 1,
+                    "instructions": "Use a filter supported by the selected TMGL source."
+                  },
+                  {
+                    "key": "field_tmgl_pb_single_card_block_filters_query",
+                    "name": "query",
+                    "label": "Query",
+                    "type": "text",
+                    "required": 1
+                  }
+                ],
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "evidence_maps"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "journals"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "multimedia"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "lis"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "direve"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "regulations"
+                    }
+                  ],
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "global_summit"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_rss_query",
+                "name": "rss_query",
+                "label": "Rss Query",
+                "type": "text",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "rss"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_filter_rss",
+                "name": "filter_rss",
+                "label": "Filter Rss",
+                "type": "textarea",
+                "instructions": "Saved query string, matching the existing TMGL RSS strategy. Empty inherits the supplied page RSS filter.",
+                "conditional_logic": [
+                  [
+                    {
+                      "field": "field_tmgl_pb_single_card_block_information_source",
+                      "operator": "==",
+                      "value": "rss"
+                    }
+                  ]
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_single_card_block_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_single_card_block_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_single_card_block_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_testimonials": {
+            "key": "layout_tmgl_pb_testimonials",
+            "name": "testimonials",
+            "label": "Testimonials",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_testimonials_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_testimonials_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_testimonials_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_testimonials_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_testimonials_items_quote",
+                    "name": "quote",
+                    "label": "Quote",
+                    "type": "textarea"
+                  },
+                  {
+                    "key": "field_tmgl_pb_testimonials_items_author",
+                    "name": "author",
+                    "label": "Author",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_testimonials_items_role",
+                    "name": "role",
+                    "label": "Role",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_testimonials_items_image",
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_testimonials_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_testimonials_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_testimonials_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_engagement_panel": {
+            "key": "layout_tmgl_pb_engagement_panel",
+            "name": "engagement_panel",
+            "label": "Engagement panel",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_engagement_panel_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_items_title",
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_items_description",
+                    "name": "description",
+                    "label": "Description",
+                    "type": "textarea"
+                  },
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_items_image",
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_items_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  },
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_items_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_image",
+                "name": "image",
+                "label": "Image",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all"
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_background_color",
+                "name": "background_color",
+                "label": "Background Color",
+                "type": "color_picker",
+                "default_value": "#006CB0"
+              },
+              {
+                "key": "field_tmgl_pb_engagement_panel_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_engagement_panel_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_html_block": {
+            "key": "layout_tmgl_pb_html_block",
+            "name": "html_block",
+            "label": "HTML / CSS",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_html_block_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_html_block_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_html_block_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_html_block_html_content",
+                "name": "html_content",
+                "label": "Html Content",
+                "type": "textarea",
+                "instructions": "Rendered inside an isolated iframe. Scripts, forms and embedded frames are disabled."
+              },
+              {
+                "key": "field_tmgl_pb_html_block_css_content",
+                "name": "css_content",
+                "label": "Css Content",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_html_block_frame_height",
+                "name": "frame_height",
+                "label": "Frame Height",
+                "type": "number",
+                "default_value": 500,
+                "min": 100,
+                "max": 5000
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_impact_data": {
+            "key": "layout_tmgl_pb_impact_data",
+            "name": "impact_data",
+            "label": "Impact data",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_impact_data_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_impact_data_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_impact_data_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_impact_data_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_impact_data_items_value",
+                    "name": "value",
+                    "label": "Value",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_impact_data_items_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_impact_data_items_description",
+                    "name": "description",
+                    "label": "Description",
+                    "type": "textarea"
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_story_header": {
+            "key": "layout_tmgl_pb_story_header",
+            "name": "story_header",
+            "label": "Story header",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_story_header_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_story_header_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_story_header_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_story_header_subtitle",
+                "name": "subtitle",
+                "label": "Subtitle",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_story_header_tags",
+                "name": "tags",
+                "label": "Tags",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_story_header_tags_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_byline": {
+            "key": "layout_tmgl_pb_byline",
+            "name": "byline",
+            "label": "Byline",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_byline_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_byline_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_byline_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_byline_author",
+                "name": "author",
+                "label": "Author",
+                "type": "text"
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_story_section": {
+            "key": "layout_tmgl_pb_story_section",
+            "name": "story_section",
+            "label": "Story section",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_story_section_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_story_section_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_story_section_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_story_section_content",
+                "name": "content",
+                "label": "Content",
+                "type": "wysiwyg",
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 1
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_video": {
+            "key": "layout_tmgl_pb_video",
+            "name": "video",
+            "label": "Video",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_video_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_video_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_video_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_video_video_url",
+                "name": "video_url",
+                "label": "Video Url",
+                "type": "text",
+                "instructions": "YouTube, Vimeo or a direct MP4, WebM or Ogg video URL."
+              },
+              {
+                "key": "field_tmgl_pb_video_poster",
+                "name": "poster",
+                "label": "Poster",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all"
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_story_image": {
+            "key": "layout_tmgl_pb_story_image",
+            "name": "story_image",
+            "label": "Story image",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_story_image_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_story_image_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_story_image_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_story_image_image",
+                "name": "image",
+                "label": "Image",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_story_image_image_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_story_image_image_alt",
+                    "name": "alt",
+                    "label": "Alt",
+                    "type": "text",
+                    "instructions": "Describe the image for screen readers."
+                  },
+                  {
+                    "key": "field_tmgl_pb_story_image_image_caption",
+                    "name": "caption",
+                    "label": "Caption",
+                    "type": "text"
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_story_gallery": {
+            "key": "layout_tmgl_pb_story_gallery",
+            "name": "story_gallery",
+            "label": "Story gallery",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_story_gallery_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_story_gallery_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_story_gallery_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_story_gallery_images",
+                "name": "images",
+                "label": "Images",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_story_gallery_images_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_story_gallery_images_alt",
+                    "name": "alt",
+                    "label": "Alt",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_story_gallery_images_caption",
+                    "name": "caption",
+                    "label": "Caption",
+                    "type": "text"
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_text_section": {
+            "key": "layout_tmgl_pb_text_section",
+            "name": "text_section",
+            "label": "Text / About + optional disclaimer",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_text_section_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_text_section_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_text_section_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_text_section_content",
+                "name": "content",
+                "label": "Content",
+                "type": "textarea",
+                "instructions": "Plain text. Separate paragraphs with blank lines."
+              },
+              {
+                "key": "field_tmgl_pb_text_section_disclaimer_title",
+                "name": "disclaimer_title",
+                "label": "Disclaimer Title",
+                "type": "text",
+                "default_value": "Disclaimer"
+              },
+              {
+                "key": "field_tmgl_pb_text_section_disclaimer",
+                "name": "disclaimer",
+                "label": "Disclaimer",
+                "type": "textarea",
+                "instructions": "Optional. Empty hides the disclaimer panel."
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_resources": {
+            "key": "layout_tmgl_pb_resources",
+            "name": "resources",
+            "label": "Resources (manual tiles)",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_resources_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_resources_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_resources_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_resources_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_resources_items_title",
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_resources_items_image",
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  },
+                  {
+                    "key": "field_tmgl_pb_resources_items_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_html_embed": {
+            "key": "layout_tmgl_pb_html_embed",
+            "name": "html_embed",
+            "label": "HTML / embed (analytics)",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_html_embed_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_html_embed_html_content",
+                "name": "html_content",
+                "label": "Html Content",
+                "type": "textarea",
+                "instructions": "Paste the iframe embed HTML. HTTPS iframe src, title and height are used. Inline script tags are not executed; use an iframe version of the dashboard embed."
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_events_banner": {
+            "key": "layout_tmgl_pb_events_banner",
+            "name": "events_banner",
+            "label": "Events-style editorial banner",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_events_banner_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_background_image",
+                "name": "background_image",
+                "label": "Background Image",
+                "type": "image",
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all"
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_eyebrow",
+                "name": "eyebrow",
+                "label": "Eyebrow",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_theme",
+                "name": "theme",
+                "label": "Theme",
+                "type": "select",
+                "choices": {
+                  "light": "Light overlay / dark text",
+                  "dark": "Dark overlay / light text"
+                },
+                "default_value": "light",
+                "return_format": "value"
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_events_banner_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_events_banner_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_events_banner_open_new_tab",
+                "name": "open_new_tab",
+                "label": "Open New Tab",
+                "type": "true_false",
+                "ui": 1,
+                "default_value": 1
+              }
+            ],
+            "min": "",
+            "max": ""
+          },
+          "layout_tmgl_pb_related_videos": {
+            "key": "layout_tmgl_pb_related_videos",
+            "name": "related_videos",
+            "label": "Related videos (curated)",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_tmgl_pb_related_videos_anchor",
+                "name": "anchor",
+                "label": "Anchor",
+                "type": "text",
+                "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+              },
+              {
+                "key": "field_tmgl_pb_related_videos_title",
+                "name": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "field_tmgl_pb_related_videos_description",
+                "name": "description",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "key": "field_tmgl_pb_related_videos_items",
+                "name": "items",
+                "label": "Items",
+                "type": "repeater",
+                "layout": "block",
+                "button_label": "Add item",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_related_videos_items_title",
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_related_videos_items_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  },
+                  {
+                    "key": "field_tmgl_pb_related_videos_items_image",
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all"
+                  }
+                ],
+                "max": 3,
+                "instructions": "One featured video and up to two side videos. Empty hides the entire block."
+              },
+              {
+                "key": "field_tmgl_pb_related_videos_cta",
+                "name": "cta",
+                "label": "Cta",
+                "type": "group",
+                "sub_fields": [
+                  {
+                    "key": "field_tmgl_pb_related_videos_cta_label",
+                    "name": "label",
+                    "label": "Label",
+                    "type": "text"
+                  },
+                  {
+                    "key": "field_tmgl_pb_related_videos_cta_url",
+                    "name": "url",
+                    "label": "Url",
+                    "type": "text",
+                    "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                  }
+                ]
+              },
+              {
+                "key": "field_tmgl_pb_related_videos_background_color",
+                "name": "background_color",
+                "label": "Background Color",
+                "type": "color_picker"
+              }
+            ],
+            "min": "",
+            "max": ""
+          }
+        },
+        "button_label": "Add component",
+        "conditional_logic": [
+          [
+            {
+              "field": "field_tmgl_pb_editor_tmgl_builder_enabled",
+              "operator": "==",
+              "value": "1"
+            }
+          ]
+        ]
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "portal"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "post"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "featured_stories"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "countries"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "dimensions"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "thematic-pages"
+        }
+      ]
+    ],
+    "menu_order": 30,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Standalone TMGL page builder. No current template is replaced."
+  }
+]

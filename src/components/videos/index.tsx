@@ -26,8 +26,9 @@ export const VideoItem = ({ title, href, main, thumbnail }: VideoItemProps) => {
   return (
     <>
       <a
-        href={href}
-        target="_blank"
+        href={href || undefined}
+        target={href ? '_blank' : undefined}
+        aria-disabled={!href || undefined}
         className={styles.LinkVideoItem}
         style={{ height: main ? "100%" : "47%" }}
       >
