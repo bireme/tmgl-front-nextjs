@@ -27,7 +27,7 @@ export interface PageBuilderProps {
   onIssues?: (issues: BlockIssue[]) => void;
 }
 
-function Cards({ cards, layout, messages, columns = 3, feedGrid = false }: { cards: ContentCard[]; layout: 'grid' | 'carousel' | 'featured'; messages: BuilderMessages; columns?: number; feedGrid?: boolean }) {
+function Cards({ cards, layout, messages, columns = 3, feedGrid = false, rss = false }: { cards: ContentCard[]; layout: 'grid' | 'carousel' | 'featured'; messages: BuilderMessages; columns?: number; feedGrid?: boolean; rss?: boolean }) {
   const scroller = useRef<HTMLDivElement>(null);
   const id = useId();
   if (layout === 'grid' && feedGrid) return <CollectionGrid cards={cards} columns={columns} />;
@@ -36,9 +36,10 @@ function Cards({ cards, layout, messages, columns = 3, feedGrid = false }: { car
       {safeUrl(card.image) && <Card.Section><Image src={safeUrl(card.image)} alt="" h={190} fit="cover" /></Card.Section>}
       <Stack gap="sm" pt="sm">
         {card.label && <Badge variant="light">{card.label}</Badge>}
-        <Title order={3} size="h4">{safeUrl(card.href) ? <Anchor href={safeUrl(card.href)} inherit>{card.title}</Anchor> : card.title}</Title>
+        <Title order={3} size="h4" lineClamp={rss ? 4 : undefined}>{safeUrl(card.href) ? <Anchor href={safeUrl(card.href)} inherit>{card.title}</Anchor> : card.title}</Title>
         {card.date && <Text size="sm" c="dimmed">{card.date.slice(0, 10)}</Text>}
-        {card.description && <Text>{card.description}</Text>}
+        {card.description && <Text lineClamp={rss ? 4 : undefined}>{card.description}</Text>}
+        {rss && safeUrl(card.href) && <Anchor href={safeUrl(card.href)} aria-label={`View resource: ${card.title}`}>View resource →</Anchor>}
       </Stack>
     </Card>
   ));
@@ -62,7 +63,7 @@ function Collection({ block, context, initial, loader, messages }: { block: Coll
   const content = <Stack>
     {isLoading && !data && <Text role="status">{messages.loading}</Text>}
     {error && <Alert color="red" role="alert">{messages.error} <Button variant="subtle" onClick={() => { void mutate(); }}>{messages.retry}</Button></Alert>}
-    {data && (data.length ? <Cards feedGrid cards={data.slice(0, count)} columns={block.cards_columns} layout={block.acf_fc_layout === 'single_card_block' ? 'featured' : block.section_layout === 'sidebar_carousel' ? 'carousel' : block.cards_layout} messages={messages} /> : <Text role="status">{messages.empty}</Text>)}
+    {data && (data.length ? <Cards feedGrid rss={block.information_source === 'rss'} cards={data.slice(0, count)} columns={block.cards_columns} layout={block.acf_fc_layout === 'single_card_block' ? 'featured' : block.section_layout === 'sidebar_carousel' ? 'carousel' : block.cards_layout} messages={messages} /> : <Text role="status">{messages.empty}</Text>)}
   </Stack>;
   if (block.acf_fc_layout === 'multi_card_block' && block.section_layout === 'sidebar_carousel') return <div className={styles.sidebarCollection}>
     <Stack gap="xl" className={styles.collectionIntro}><Text>{block.description}</Text><Group><Cta cta={block.cta} color={block.background_color ? panelForeground(block.background_color) : undefined} /></Group></Stack>

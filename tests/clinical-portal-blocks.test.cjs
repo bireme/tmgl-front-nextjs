@@ -85,6 +85,15 @@ test('sidebar multicard has its own background and renders text left/carousel ri
   assert.match(html, /Map result/);
 });
 
+test('RSS carousel limits long text and offers a direct resource link', () => {
+  const block = parsePageComponents([{ acf_fc_layout: 'multi_card_block', information_source: 'rss', section_layout: 'sidebar_carousel' }]).components[0];
+  const initial = { [collectionKey(block, {})]: [{ id: '1', title: 'Clinical trial', description: 'A long abstract', href: 'https://search.tmgl.org/tmgl/resource/en/example' }] };
+  const html = render([block], initial);
+  assert.match(html, /--title-line-clamp:4/);
+  assert.match(html, /--text-line-clamp:4/);
+  assert.match(html, /href="https:\/\/search\.tmgl\.org\/tmgl\/resource\/en\/example"[^>]*aria-label="View resource: Clinical trial"[^>]*>View resource/);
+});
+
 test('resources and curated videos preserve manual order and the existing featured/side video presentation', () => {
   const resources = render([{ acf_fc_layout: 'resources', title: 'Resources', items: [{ title: 'Publications', image: 'https://example.org/icon.png', url: '/publications' }, { title: 'Multimedia', url: '/multimedia' }] }]);
   assert.match(resources, /href="\/publications"/);
