@@ -28,6 +28,7 @@ export const GlobalConfigAcfSchema = z.object({
     dimensions_description: z.string(),
     footerimages: z.array(FooterImagesSchema),
     news_description: z.string(),
+    show_ai_assistant: z.union([z.boolean(), z.number(), z.string()]).nullish(),
     privacy_policy_url: z.string(),
     regionais: z.array(RegionalItemsSchema),
     evidence_maps_priority: z.array(z.string()),

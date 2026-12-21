@@ -7,24 +7,24 @@ import { GlobalContext } from "./globalContext";
 import useSWR from "swr";
 
 const fetchGlobalConfig = async (): Promise<GlobalConfigAcf> => {
-  const cached = localStorage.getItem("globalConfig");
-  if (cached) {
-    try {
-      const parsed = JSON.parse(cached);
-      const validated = GlobalConfigAcfSchema.parse(parsed); // lança se for inválido
-      return validated;
-    } catch (e) {
-      localStorage.removeItem("globalConfig");
-    }
-  }
-  const _configApi = new GlobalConfigApi();
+  let data: GlobalConfigAcf;
   try {
-    const data = await _configApi.getGlobalConfig();
-    localStorage.setItem("globalConfig", JSON.stringify(data));
-    return data;
+    data = await new GlobalConfigApi().getGlobalConfig();
   } catch (error) {
-    throw new Error("Failed to fetch global config");
+    const cached = localStorage.getItem("globalConfig");
+    if (cached) {
+      try {
+        const fallback = GlobalConfigAcfSchema.parse(JSON.parse(cached));
+        fallback.acf.show_ai_assistant = false;
+        return fallback;
+      } catch {
+        localStorage.removeItem("globalConfig");
+      }
+    }
+    throw error;
   }
+  localStorage.setItem("globalConfig", JSON.stringify(data));
+  return data;
 };
 
 export const GlobalConfigLoader = () => {

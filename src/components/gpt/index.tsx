@@ -11,19 +11,24 @@ export const GptWidget = () => {
   const { globalConfig } = useContext(GlobalContext);
   const [opened, setOpened] = useState(false);
 
+  const setting = globalConfig?.acf?.show_ai_assistant;
+  const showAssistant = setting === true || setting === 1 || setting === "1";
+
   return (
     <>
       <nav className={styles.SideLinks} aria-label="Help and policies">
-        <a
-          className={`${styles.SideLink} ${styles.Assistant}`}
-          href="https://chatgpt.com/g/g-2rwZEsuEj-tmgl-gpt-the-integrative-public-health-model"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with AI assistant (opens in a new tab)"
-        >
-          <IconMessageChatbot size={18} aria-hidden="true" />
-          <span>Chat with AI assistant</span>
-        </a>
+        {showAssistant && (
+          <a
+            className={`${styles.SideLink} ${styles.Assistant}`}
+            href="https://chatgpt.com/g/g-2rwZEsuEj-tmgl-gpt-the-integrative-public-health-model"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with AI assistant (opens in a new tab)"
+          >
+            <IconMessageChatbot size={18} aria-hidden="true" />
+            <span>Chat with AI assistant</span>
+          </a>
+        )}
         <button
           type="button"
           className={`${styles.SideLink} ${styles.Privacy}`}

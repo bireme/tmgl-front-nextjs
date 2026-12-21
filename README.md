@@ -974,6 +974,8 @@ npm run start
 **Atributos**: Nenhum (componente sem props)
 
 **Funcionalidades**:
+- No WordPress, importe `wordpress/tmgl-ai-assistant.json` em ACF → Ferramentas. O grupo usa a página de opções padrão do ACF. Se o CMS usa uma página personalizada para as opções globais, selecione essa página na regra de localização do grupo.
+- Nas opções globais, ative **Exibir assistente de IA** e salve para mostrar a etiqueta. O padrão é desativado, inclusive quando o campo está ausente.
 - Botão flutuante fixo
 - Abre ChatGPT customizado em nova aba
 - URL hardcoded: `https://chatgpt.com/g/g-2rwZEsuEj-tmgl-gpt-the-integrative-public-health-model`

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "group_tmgl_ai_assistant",
+    "title": "TMGL · Assistente de IA",
+    "fields": [
+      {
+        "key": "field_tmgl_show_ai_assistant",
+        "label": "Exibir assistente de IA",
+        "name": "show_ai_assistant",
+        "type": "true_false",
+        "instructions": "Exibe a etiqueta lateral que abre o GPT da TMGL.",
+        "default_value": 0,
+        "ui": 1
+      }
+    ],
+    "location": [[{ "param": "options_page", "operator": "==", "value": "acf-options" }]],
+    "active": true,
+    "show_in_rest": 1
+  }
+]
