@@ -26,6 +26,7 @@ export interface GlobalConfigAcf {
     dimensions_description: string;
     footerimages: FooterImages[];
     news_description: string;
+    ai_assistant_url?: string | false | null;
     show_ai_assistant?: boolean | number | string | null;
     privacy_policy_url: string;
     regionais: RegionalItems[];

@@ -7,20 +7,31 @@ import { GlobalContext } from "@/contexts/globalContext";
 const disclaimerUrl = process.env.NEXT_PUBLIC_DISCLAIMER_CONTENT?.trim() ||
   "https://tmgl.org/content/privacy-policy-terms-and-conditions-of-use";
 
+function getAssistantUrl(value: unknown) {
+  if (typeof value !== "string") return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export const GptWidget = () => {
   const { globalConfig } = useContext(GlobalContext);
   const [opened, setOpened] = useState(false);
 
   const setting = globalConfig?.acf?.show_ai_assistant;
+  const assistantUrl = getAssistantUrl(globalConfig?.acf?.ai_assistant_url);
   const showAssistant = setting === true || setting === 1 || setting === "1";
 
   return (
     <>
       <nav className={styles.SideLinks} aria-label="Help and policies">
-        {showAssistant && (
+        {showAssistant && assistantUrl && (
           <a
             className={`${styles.SideLink} ${styles.Assistant}`}
-            href="https://chatgpt.com/g/g-2rwZEsuEj-tmgl-gpt-the-integrative-public-health-model"
+            href={assistantUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with AI assistant (opens in a new tab)"

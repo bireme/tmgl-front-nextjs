@@ -11,6 +11,14 @@
         "instructions": "Exibe a etiqueta lateral que abre o GPT da TMGL.",
         "default_value": 0,
         "ui": 1
+      },
+      {
+        "key": "field_tmgl_ai_assistant_url",
+        "label": "Link do GPT",
+        "name": "ai_assistant_url",
+        "type": "url",
+        "instructions": "Cole o endereço HTTPS do GPT. Se estiver vazio, a etiqueta ficará oculta.",
+        "default_value": ""
       }
     ],
     "location": [[{ "param": "options_page", "operator": "==", "value": "acf-options" }]],
