@@ -18,4 +18,4 @@ export const sourceCatalog = {
 export type SourceId = keyof typeof sourceCatalog;
 export const sourceIds = Object.keys(sourceCatalog) as [SourceId, ...SourceId[]];
 export const editorialLayouts = ['story_header', 'byline', 'story_section', 'video', 'story_image', 'story_gallery'] as const;
-export const pageLayouts = ['hero', 'infographic', 'feature_cards', 'multi_card_block', 'single_card_block', 'testimonials', 'engagement_panel', 'html_block', 'impact_data', 'text_section', 'resources', 'html_embed', 'events_banner', 'related_videos', 'guide_intro', 'guide_index', 'guide_steps', 'guide_contact', 'guide_matrix', 'guide_resources'] as const;
+export const pageLayouts = ['hero', 'infographic', 'feature_cards', 'multi_card_block', 'single_card_block', 'testimonials', 'engagement_panel', 'html_block', 'impact_data', 'text_section', 'resources', 'html_embed', 'events_banner', 'related_videos', 'guide_intro', 'guide_index', 'guide_steps', 'guide_contact', 'guide_matrix', 'guide_resources', 'regional_context', 'country_profiles'] as const;

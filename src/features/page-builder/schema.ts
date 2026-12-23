@@ -50,7 +50,12 @@ const blocks = z.discriminatedUnion('acf_fc_layout', [
   z.object({ ...common, acf_fc_layout: z.literal('guide_resources'), columns: z.array(z.object({ title: text, body: text, links })).default([]), closing: text }),
   z.object({ ...common, acf_fc_layout: z.literal('hero'), background_image: url, image: url, ctas: z.array(cta).default([]), hero_layout: z.enum(['standard', 'compact_search']).default('standard'), hero_height: z.coerce.number().int().min(240).max(600).default(360), search_url: url, search_query: text, search_links: z.array(cta).default([]) }),
   z.object({ ...common, acf_fc_layout: z.literal('infographic'), image, component_layout: z.enum(['image-left', 'image-right', 'full']).default('full'), hotspots: z.array(z.object({ label: z.string().min(1), description: text, url, x: z.coerce.number().min(0).max(100), y: z.coerce.number().min(0).max(100) })).default([]) }),
-  z.object({ ...common, acf_fc_layout: z.literal('feature_cards'), items: z.array(item).default([]) }),
+  z.object({ ...common, acf_fc_layout: z.literal('feature_cards'), section_label: text, thematic_style: z.enum(['default','resources','topics','countries']).default('default'), items: z.array(item).default([]) }),
+  z.object({ ...common, acf_fc_layout: z.literal('regional_context'), section_label: text, aside_label: text, aside_title: text, aside_text: text, links_title: text, links }),
+  z.object({ ...common, acf_fc_layout: z.literal('country_profiles'), section_label: text, profiles: z.array(z.object({
+    country: text, profile_label: text, profile_title: text, summary: text,
+    sections: z.array(z.object({ heading: text, body: text })).default([]),
+  })).default([]) }),
   collection('multi_card_block'), collection('single_card_block'),
   z.object({ ...common, acf_fc_layout: z.literal('testimonials'), items: z.array(z.object({ quote: text, author: text, role: text, image: url })).default([]), cta: cta.default({ label: '', url: '' }) }),
   z.object({ ...common, acf_fc_layout: z.literal('engagement_panel'), items: z.array(item).default([]), image: url, background_color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#006CB0'), cta: cta.default({ label: '', url: '' }) }),

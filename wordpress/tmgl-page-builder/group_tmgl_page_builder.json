@@ -374,6 +374,26 @@
                   "type": "text"
                 }
               ]
+            },
+            {
+              "key": "field_tmgl_pb_feature_cards_thematic_style",
+              "name": "thematic_style",
+              "label": "Presentation",
+              "type": "select",
+              "choices": {
+                "default": "Default",
+                "resources": "Resource list",
+                "topics": "Numbered topic grid",
+                "countries": "Country image grid"
+              },
+              "default_value": "default",
+              "return_format": "value"
+            },
+            {
+              "key": "field_tmgl_pb_feature_cards_section_label",
+              "name": "section_label",
+              "label": "Section label",
+              "type": "text"
             }
           ],
           "min": "",
@@ -2886,6 +2906,269 @@
           ],
           "min": "",
           "max": ""
+        },
+        "layout_tmgl_pb_regional_context": {
+          "key": "layout_tmgl_pb_regional_context",
+          "name": "regional_context",
+          "label": "Context with sidebar",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_regional_context_anchor",
+              "label": "Anchor",
+              "name": "anchor",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter.",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_title",
+              "label": "Title",
+              "name": "title",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_description",
+              "label": "Description",
+              "name": "description",
+              "aria-label": "",
+              "type": "textarea",
+              "instructions": "",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "new_lines": "",
+              "maxlength": "",
+              "placeholder": "",
+              "rows": ""
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_section_label",
+              "name": "section_label",
+              "label": "Section label",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_aside_label",
+              "name": "aside_label",
+              "label": "Sidebar label",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_aside_title",
+              "name": "aside_title",
+              "label": "Sidebar title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_aside_text",
+              "name": "aside_text",
+              "label": "Sidebar text",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_links_title",
+              "name": "links_title",
+              "label": "Related links heading",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_regional_context_links",
+              "name": "links",
+              "label": "Related links",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_regional_context_label",
+                  "name": "label",
+                  "label": "Link label",
+                  "type": "text",
+                  "required": 1,
+                  "parent_repeater": "field_tmgl_pb_regional_context_links"
+                },
+                {
+                  "key": "field_tmgl_pb_regional_context_url",
+                  "name": "url",
+                  "label": "Destination",
+                  "type": "url",
+                  "required": 1,
+                  "parent_repeater": "field_tmgl_pb_regional_context_links"
+                }
+              ]
+            }
+          ]
+        },
+        "layout_tmgl_pb_country_profiles": {
+          "key": "layout_tmgl_pb_country_profiles",
+          "name": "country_profiles",
+          "label": "Country profiles",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_country_profiles_anchor",
+              "label": "Anchor",
+              "name": "anchor",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter.",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_tmgl_pb_country_profiles_title",
+              "label": "Title",
+              "name": "title",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_tmgl_pb_country_profiles_description",
+              "label": "Description",
+              "name": "description",
+              "aria-label": "",
+              "type": "textarea",
+              "instructions": "",
+              "required": false,
+              "conditional_logic": false,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "new_lines": "",
+              "maxlength": "",
+              "placeholder": "",
+              "rows": ""
+            },
+            {
+              "key": "field_tmgl_pb_country_profiles_section_label",
+              "name": "section_label",
+              "label": "Section label",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_country_profiles_profiles",
+              "name": "profiles",
+              "label": "Country profiles",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_country_profiles_country",
+                  "name": "country",
+                  "label": "Country name",
+                  "type": "text",
+                  "required": 1,
+                  "parent_repeater": "field_tmgl_pb_country_profiles_profiles"
+                },
+                {
+                  "key": "field_tmgl_pb_country_profiles_profile_label",
+                  "name": "profile_label",
+                  "label": "Profile label",
+                  "type": "text",
+                  "parent_repeater": "field_tmgl_pb_country_profiles_profiles"
+                },
+                {
+                  "key": "field_tmgl_pb_country_profiles_profile_title",
+                  "name": "profile_title",
+                  "label": "Profile title",
+                  "type": "text",
+                  "parent_repeater": "field_tmgl_pb_country_profiles_profiles"
+                },
+                {
+                  "key": "field_tmgl_pb_country_profiles_summary",
+                  "name": "summary",
+                  "label": "Summary",
+                  "type": "textarea",
+                  "parent_repeater": "field_tmgl_pb_country_profiles_profiles"
+                },
+                {
+                  "key": "field_tmgl_pb_country_profiles_sections",
+                  "name": "sections",
+                  "label": "Expandable sections",
+                  "type": "repeater",
+                  "layout": "block",
+                  "button_label": "Add item",
+                  "sub_fields": [
+                    {
+                      "key": "field_tmgl_pb_country_profiles_heading",
+                      "name": "heading",
+                      "label": "Section heading",
+                      "type": "text",
+                      "required": 1,
+                      "parent_repeater": "field_tmgl_pb_country_profiles_sections"
+                    },
+                    {
+                      "key": "field_tmgl_pb_country_profiles_body",
+                      "name": "body",
+                      "label": "Section content",
+                      "type": "textarea",
+                      "parent_repeater": "field_tmgl_pb_country_profiles_sections"
+                    }
+                  ],
+                  "parent_repeater": "field_tmgl_pb_country_profiles_profiles"
+                }
+              ]
+            }
+          ]
         }
       },
       "button_label": "Add component",

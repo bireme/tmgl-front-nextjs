@@ -159,7 +159,7 @@ test('the import exposes the requested layouts/options and only title plus HTML 
   assert.deepEqual(imported, JSON.parse(fs.readFileSync('wordpress/tmgl-page-builder/acf-import.json')));
   const layouts = Object.values(imported[0].fields.find((f) => f.name === 'page_components').layouts);
   const fields = (name) => layouts.find((l) => l.name === name).sub_fields;
-  assert.equal(layouts.length, 26);
+  assert.equal(layouts.length, 28);
   assert.deepEqual(fields('html_embed').map((f) => f.name), ['title', 'html_content']);
   assert.ok(fields('hero').some((f) => f.name === 'search_links'));
   assert.ok(fields('multi_card_block').some((f) => f.name === 'background_color'));
@@ -181,4 +181,19 @@ test('the About preset renders its table, ordered steps and only navigable secti
     { acf_fc_layout: 'guide_contact', anchor: 'contact', cta: { label: 'Contact', url: '/form' } }]);
   assert.doesNotMatch(edited, /Deleted/);
   assert.match(edited, /href="\/form"/);
+});
+
+test('PIACI layouts use the keys from the editorial export and survive empty ACF fields', () => {
+  const context = { acf_fc_layout: 'regional_context', title: 'Quem são os PIACI?', aside_title: 'Não contato',
+    links: [{ label: 'Recursos', url: '#recursos' }] };
+  const countries = { acf_fc_layout: 'country_profiles', title: 'Informações por país', anchor: 'fichas',
+    profiles: [{ country: 'Peru', sections: [{ heading: 'Identificação', body: 'Texto editorial' }] },
+      { country: 'Colômbia', sections: false }] };
+  const cards = ['topics', 'resources', 'countries'].map(thematic_style => ({
+    acf_fc_layout: 'feature_cards', thematic_style, items: [{ title: 'Peru', image: '/map.png', url: '/piaci/peru' }],
+  }));
+  const rows = [context, countries, ...cards];
+  assert.deepEqual(parsePageComponents(rows).issues, []);
+  const html = render(rows);
+  for (const text of ['Quem são os PIACI?', 'Não contato', 'Informações por país', 'Colômbia', 'Texto editorial', 'href="#fichas-peru"', '/piaci/peru', '/map.png', '>01<']) assert.ok(html.includes(text), text);
 });

@@ -8,6 +8,7 @@ import { EventsBanner, HtmlEmbed, RelatedVideos, Resources, SearchHero, TextSect
 import { embeddedFrames } from './embed';
 import { CollectionGrid } from './CollectionGrid';
 import { Cta } from './Cta';
+import { ThematicSection } from './ThematicSection';
 import { GuideBlock, GuideIndex } from './GuideBlocks';
 import guideStyles from './guide.module.scss';
 import styles from './page-builder.module.scss';
@@ -144,6 +145,10 @@ export function PageBuilder({ components, context = {}, initialCollections, load
     const ownHeading = block.acf_fc_layout === 'hero' || block.acf_fc_layout === 'story_header';
     const sectionKey = `${block.acf_fc_layout}-${index}`;
     const sectionProps = { id: block.anchor || undefined, 'data-page-layout': block.acf_fc_layout };
+    if (block.acf_fc_layout === 'regional_context' || block.acf_fc_layout === 'country_profiles' ||
+        (block.acf_fc_layout === 'feature_cards' && block.thematic_style !== 'default')) {
+      return <ThematicSection key={sectionKey} block={block} index={index} />;
+    }
     switch (block.acf_fc_layout) {
       case 'guide_intro': case 'guide_steps': case 'guide_contact': case 'guide_matrix': case 'guide_resources':
         return <section key={sectionKey} {...sectionProps} className={guideStyles.block}><GuideBlock block={block} /></section>;

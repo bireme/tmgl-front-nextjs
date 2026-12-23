@@ -83,6 +83,14 @@ for name,label in names.items():
         children=[repeater(s,'columns',[f(s+'_columns','title'),f(s+'_columns','body','textarea'),repeater(s+'_columns','links',[f(s+'_links','label'),f(s+'_links','url','url')])]),f(s,'closing','textarea')]
     elif name=='story_gallery': children=[repeater(s,'images',[f(s+'_images','url','image',return_format='url',preview_size='medium',library='all'),f(s+'_images','alt'),f(s+'_images','caption')])]
     layouts['layout_tmgl_pb_'+name]=dict(key='layout_tmgl_pb_'+name,name=name,label=label,display='block',sub_fields=common+children,min='',max='')
+# Keep the editor's original field keys when registering the thematic layouts via the plugin.
+thematic_group=json.loads((root/'wordpress/tmgl-acf-tematico.json').read_text())[0]
+thematic_layouts=next(field['layouts'] for field in thematic_group['fields'] if field['name']=='page_components')
+for key, layout in thematic_layouts.items():
+    if layout['name'] in ('regional_context', 'country_profiles'):
+        layouts[key]=layout
+    elif layout['name']=='feature_cards':
+        layouts[key]['sub_fields'].extend(field for field in layout['sub_fields'] if field['name'] in ('section_label','thematic_style'))
 group=dict(key='group_tmgl_page_builder',title='TMGL Page Builder (optional)',fields=[f('editor','tmgl_builder_enabled','true_false',label='Enable block composition',ui=1,default_value=0,instructions='For published pages in the global WordPress, enables /portal/<page-slug>. Add and drag components below to set their display order. Existing page URLs and other templates remain unchanged.'),f('editor','page_components','flexible_content',label='Page components',layouts=layouts,button_label='Add component',conditional_logic=[[dict(field='field_tmgl_pb_editor_tmgl_builder_enabled',operator='==',value='1')]])],location=[[dict(param='post_type',operator='==',value=t)] for t in ['portal','page','post','featured_stories','countries','dimensions','thematic-pages']],menu_order=30,position='normal',style='default',label_placement='top',instruction_placement='label',active=True,show_in_rest=1,description='Standalone TMGL page builder. No current template is replaced.')
 (root/'wordpress/tmgl-page-builder/group_tmgl_page_builder.json').write_text(json.dumps(group,indent=2,ensure_ascii=False)+'\n')
 # ACF Tools > Import expects a list of field groups.
