@@ -1,0 +1,216 @@
+[
+  {
+    "acf_fc_layout": "guide_intro",
+    "title": "WHO Traditional Medicine Global Library",
+    "eyebrow": "About TMGL’s Evidence Maps",
+    "description": "How the TMGL Evidence Maps are developed, how to interpret them and what it takes to include new maps in the collection.",
+    "breadcrumbs": [
+      {
+        "label": "HOME",
+        "url": "/"
+      },
+      {
+        "label": "About Us",
+        "url": "/about-us"
+      },
+      {
+        "label": "Evidence Maps",
+        "url": ""
+      }
+    ],
+    "cta": {
+      "label": "Explore the Evidence Maps collection",
+      "url": "/evidence-maps"
+    },
+    "aside_title": "Institutional disclaimer",
+    "aside_text": "The inclusion of evidence maps in the WHO Traditional Medicine Global Library does not constitute endorsement or content recommendation by the World Health Organization (WHO) or BIREME/PAHO/WHO. The views and conclusions expressed in the included materials are those of the original authors and do not necessarily represent the views, decisions or policies of WHO."
+  },
+  {
+    "acf_fc_layout": "guide_index",
+    "title": "On this page",
+    "sections": [
+      {
+        "target": "about-the-collection",
+        "label": "About the collection"
+      },
+      {
+        "target": "methodology",
+        "label": "Methodology"
+      },
+      {
+        "target": "eligibility-and-governance",
+        "label": "Eligibility and governance"
+      },
+      {
+        "target": "how-to-read-a-map",
+        "label": "How to read a map"
+      },
+      {
+        "target": "maps-and-resources",
+        "label": "Maps and resources"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_section",
+    "title": "About the collection",
+    "anchor": "about-the-collection",
+    "content": "Evidence Maps organize and visually display available research on traditional, complementary and integrative medicine (TCIM). They show which interventions, exposures or practices have been studied in relation to specific health outcomes.\n\nResearchers, policymakers and practitioners can use the maps to locate evidence, identify gaps and inform research priorities. Topics can include traditional medicine systems, herbal medicines, mental health, primary care, safety and health equity."
+  },
+  {
+    "acf_fc_layout": "guide_steps",
+    "title": "Methodology",
+    "anchor": "methodology",
+    "description": "BIREME/PAHO/WHO adapted the Evidence and Gap Map model developed by the International Initiative for Impact Evaluation (3ie). The process links the evidence to information sources in the TMGL.",
+    "steps": [
+      {
+        "title": "Planning and protocol",
+        "body": "Define the scope, eligibility criteria and research question. A PCC framework can describe population, concept and context."
+      },
+      {
+        "title": "Systematic literature search",
+        "body": "Search selected databases with support from specialized librarians. Document sources, strategies and search dates."
+      },
+      {
+        "title": "Study selection",
+        "body": "Screen titles, abstracts and full texts against predefined criteria. Independent reviewers resolve disagreements by consensus or with a third reviewer."
+      },
+      {
+        "title": "Data extraction and classification",
+        "body": "Record interventions, outcomes, study types, populations and other relevant variables using standardized forms."
+      },
+      {
+        "title": "Methodological quality assessment",
+        "body": "When systematic reviews are included, a tool such as AMSTAR 2 can assess the quality of the review methods."
+      },
+      {
+        "title": "Matrix and visualization",
+        "body": "Organize the evidence in an intervention–outcome matrix and build an interactive view with filters based on the variables collected."
+      },
+      {
+        "title": "Peer review and validation",
+        "body": "Check extraction accuracy, consistency and transparency, and incorporate feedback from subject experts."
+      },
+      {
+        "title": "Publication and dissemination",
+        "body": "Publish approved maps through the TMGL collection and share them with relevant networks and partners."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "text_section",
+    "title": "Eligibility and governance",
+    "anchor": "eligibility-and-governance"
+  },
+  {
+    "acf_fc_layout": "guide_contact",
+    "title": "Contact us",
+    "panel_title": "Develop or update an evidence map",
+    "description": "Interested in creating a new map or updating an existing one? Tell us about your project using our contact form.",
+    "cta": {
+      "label": "Open contact form",
+      "url": ""
+    }
+  },
+  {
+    "acf_fc_layout": "guide_matrix",
+    "title": "How to read a map",
+    "anchor": "how-to-read-a-map",
+    "row_heading": "Interventions / outcomes",
+    "columns": [
+      {
+        "label": "Blood glucose"
+      },
+      {
+        "label": "Insomnia"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Ayurvedic formulations",
+        "cells": [
+          {
+            "label": "More studies",
+            "bubble": "large"
+          },
+          {
+            "label": "Fewer studies",
+            "bubble": "small"
+          }
+        ]
+      },
+      {
+        "label": "Ayurvedic practices",
+        "cells": [
+          {
+            "label": "No studies shown",
+            "bubble": "none"
+          },
+          {
+            "label": "Studies present",
+            "bubble": "medium"
+          }
+        ]
+      }
+    ],
+    "caption": "Illustrative layout. The bubbles do not represent research data.",
+    "cta": {
+      "label": "Open the Ayurveda Evidence Map",
+      "url": ""
+    },
+    "notes_title": "Who is involved?",
+    "notes": [
+      {
+        "lead": "Rows",
+        "body": "show interventions or exposures."
+      },
+      {
+        "lead": "Columns",
+        "body": "show health outcomes."
+      },
+      {
+        "lead": "Bubble size",
+        "body": "reflects the volume of studies. Check the map legend for what colour represents, such as methodological confidence or direction of effect. Methodological confidence describes the quality of review methods."
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "guide_resources",
+    "title": "Maps and resources",
+    "anchor": "maps-and-resources",
+    "columns": [
+      {
+        "title": "Published maps and supporting material",
+        "body": "Each map should include a technical-methodological report, a structured dataset, an interactive visualization, an executive summary and information on authorship and funding.",
+        "links": [
+          {
+            "label": "TMGL Evidence Maps collection",
+            "url": "/evidence-maps"
+          },
+          {
+            "label": "Ayurveda Evidence Map",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Methodological references",
+        "links": [
+          {
+            "label": "Schveitzer et al. · Traditional, complementary, and integrative medicine evidence map",
+            "url": ""
+          },
+          {
+            "label": "Campbell et al. · Mapping reviews, scoping reviews, and evidence and gap maps",
+            "url": ""
+          },
+          {
+            "label": "Project drafts and source documents (issue #558)",
+            "url": ""
+          }
+        ]
+      }
+    ],
+    "closing": "Evidence Maps are developed through technical cooperation projects, institutional partnerships or funded initiatives. The WHO TMGL charges no submission or publication fees for Evidence Maps."
+  }
+]

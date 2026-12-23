@@ -66,6 +66,10 @@ export function pageAncestors<T extends CmsPageNode>(page: T, byId: Map<number, 
 export function publicPagePath(chain: CmsPageNode[], regions: { slug: string }[]) {
   if (!chain.length) return '';
   const leaf = chain[chain.length - 1].slug;
+  if (chain[0].slug === 'evidence-maps') {
+    if (chain.length === 1) return '/evidence-maps';
+    if (chain.length === 2 && leaf === 'about') return '/evidence-maps/about';
+  }
   if (leaf === 'privacy-policy-terms-and-conditions-of-use' || reservedPageRoot(chain[0].slug, regions)) {
     return '/content/' + encodeURIComponent(leaf);
   }

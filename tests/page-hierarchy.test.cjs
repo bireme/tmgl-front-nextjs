@@ -45,3 +45,16 @@ test('legacy URLs redirect with query parameters, and conflicting pages retain t
     { redirect: { destination: '/guides/team/people?lang=pt', permanent: true } });
   assert.equal((await legacyPage({ params: { slug: 'news' }, resolvedUrl: '/content/news' })).props.initialPost.id, 6);
 });
+
+test('Evidence Maps owns the listing and serves only its published About child at the fixed URL', async () => {
+  const { evidenceMapsAboutProps } = load('src/server/pageHierarchy.ts');
+  pages.push({ id: 80, parent: 0, slug: 'evidence-maps', title: { rendered: 'Evidence Maps' }, acf: {} },
+    { id: 81, parent: 1, slug: 'about', title: { rendered: 'Other about' }, acf: {} });
+  assert.deepEqual(await evidenceMapsAboutProps(), { notFound: true });
+  pages.push({ id: 82, parent: 80, slug: 'about', title: { rendered: 'About' }, acf: {} });
+  const { props } = await evidenceMapsAboutProps();
+  assert.equal(props.initialPost.id, 82);
+  assert.deepEqual(props.trail.map(node => node.path), ['/evidence-maps', '/evidence-maps/about']);
+  const { publicPagePath } = load('src/helpers/seo.ts');
+  assert.equal(publicPagePath([pages.find(p => p.id === 80), { slug: '123' }], regions), '/content/123');
+});

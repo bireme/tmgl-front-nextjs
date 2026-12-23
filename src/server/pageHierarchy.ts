@@ -4,6 +4,8 @@ import { publishedPosts, publishedRegions } from './wordpress';
 import { builderViewProps } from './portalPage';
 import type { Post } from '@/services/types/posts.dto';
 
+import evidenceMapsAboutPreset from '../../wordpress/tmgl-page-builder/evidence-maps-about-preset.json';
+
 type Page = Post & CmsPageNode;
 export interface GlobalContentProps {
   initialPost: Post;
@@ -12,7 +14,12 @@ export interface GlobalContentProps {
 }
 
 async function pageView(page: Page, chain: Page[], regions: { slug: string }[]) {
-  const builder = [true, 1, '1'].includes(page.acf?.tmgl_builder_enabled) ? builderViewProps(page) : null;
+  const isAbout = chain.length === 2 && chain[0].slug === 'evidence-maps' && page.slug === 'about';
+  // JSON-only ACF installations can display the starter before rows are configured.
+  const rows = page.acf?.page_components;
+  const starter = isAbout && (!rows || (Array.isArray(rows) && rows.length === 0));
+  const builderPage = starter ? { ...page, acf: { ...page.acf, page_components: evidenceMapsAboutPreset } } : page;
+  const builder = [true, 1, '1'].includes(page.acf?.tmgl_builder_enabled) ? builderViewProps(builderPage) : null;
   const trail = chain.map((node, index) => ({
     name: node.title.rendered,
     path: publicPagePath(chain.slice(0, index + 1), regions),
@@ -22,6 +29,14 @@ async function pageView(page: Page, chain: Page[], regions: { slug: string }[]) 
 
 export async function directPage(segments: string[], regions: { slug: string }[]) {
   if (!segments.length || reservedPageRoot(segments[0], regions)) return { notFound: true as const };
+  return globalPageAt(segments, regions);
+}
+
+export function evidenceMapsAboutProps() {
+  return globalPageAt(['evidence-maps', 'about'], []);
+}
+
+async function globalPageAt(segments: string[], regions: { slug: string }[]) {
   const chain: Page[] = [];
   let parent = 0;
   for (const slug of segments) {

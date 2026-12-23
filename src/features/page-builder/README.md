@@ -233,3 +233,11 @@ npm run build
 Os testes cobrem todos os layouts/fontes, sincronismo dos campos ACF, repetição/ordem, respostas vazias de ACF, mudanças de fonte com valores ocultos, IDs de país na instância correta, limites de quantidade, URLs, falha de upstream, SSR com dados preparados e isolamento do HTML. Validação de instalação em ACF PRO e consultas aos serviços reais deve ocorrer em homologação quando o recurso for instalado; nenhum ambiente remoto foi modificado.
 
 A prévia estática usa Puppeteer e gera HTML e capturas desktop/mobile em `/tmp`, sem criar uma rota no portal. Ela verifica os 20 layouts, hotspots com mouse/teclado, conteúdo do iframe, bloqueio de scripts no HTML e ausência de overflow horizontal no celular. Com `--clinical`, renderiza os oito blocos na sequência do modelo e verifica hero compacto, recursos e carregamento do iframe do dashboard. Requisições externas são substituídas por respostas de teste ou bloqueadas; ilustrações de exemplo são locais. A prévia estática não hidrata React, portanto os botões de carrossel e a consulta/retry por SWR são verificados separadamente pelo código e pelos contratos dos testes, não por essa prévia.
+
+### Evidence Maps About
+
+On the global WordPress Page with the path `evidence-maps/about`, enable **Enable block composition**. The frontend uses the reference layout while the composition is empty. Saved rows then control the page. The TMGL Page Builder Fields plugin prefills a new composition in the editor. For an ACF Tools JSON installation, the same prefill is available by installing `evidence-maps-about-editor.php` with `evidence-maps-about-preset.json` in the same WordPress plugin directory.
+
+Place **Sticky section index** after the introduction. It groups the following blocks until another index or the end of the page. Give each destination a unique **Anchor**, such as `methodology`. The index lists anchored headings automatically, or its **Sections** repeater can select and order specific anchors. On mobile the index appears above the content.
+
+Contact and reference URLs are editable. A label with an empty URL has no link. The starter uses the existing text section for eligibility and governance. Add the approved copy there.

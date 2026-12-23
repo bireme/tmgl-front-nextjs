@@ -32,6 +32,11 @@ def collection(scope):
         out=[v for v in out if v['name'] not in ['card_amount','cards_layout','cards_columns']]
     return out
 names={'hero':'Hero / banner','infographic':'Infographic','feature_cards':'Feature cards','multi_card_block':'Multiple cards','single_card_block':'Single card','testimonials':'Testimonials','engagement_panel':'Engagement panel','html_block':'HTML / CSS','impact_data':'Impact data','story_header':'Story header','byline':'Byline','story_section':'Story section','video':'Video','story_image':'Story image','story_gallery':'Story gallery','text_section':'Text / About + optional disclaimer','resources':'Resources (manual tiles)','html_embed':'HTML / embed (analytics)','events_banner':'Events-style editorial banner','related_videos':'Related videos (curated)'}
+names.update({
+    'guide_intro':'Guide introduction + disclaimer', 'guide_index':'Sticky section index',
+    'guide_steps':'Numbered methodology cards', 'guide_contact':'Contact callout',
+    'guide_matrix':'Illustrated matrix + reading notes', 'guide_resources':'Resource columns',
+})
 layouts={}
 for name,label in names.items():
     s=name
@@ -61,6 +66,21 @@ for name,label in names.items():
         children=[f(s,'html_content','textarea',instructions='Paste the iframe embed HTML. HTTPS iframe src, title and height are used. Inline script tags are not executed; use an iframe version of the dashboard embed.')]
     elif name=='events_banner': children=[visual(s,'background_image'),f(s,'eyebrow'),f(s,'theme','select',choices={'light':'Light overlay / dark text','dark':'Dark overlay / light text'},default_value='light',return_format='value'),cta(s),f(s,'open_new_tab','true_false',ui=1,default_value=1)]
     elif name=='related_videos': children=[repeater(s,'items',[f(s+'_items','title'),f(s+'_items','url','url'),visual(s+'_items')],max=3,instructions='One featured video and up to two side videos. Empty hides the entire block.'),cta(s),f(s,'background_color','color_picker')]
+    elif name=='guide_intro':
+        children=[f(s,'eyebrow'),repeater(s,'breadcrumbs',[f(s+'_breadcrumbs','label'),f(s+'_breadcrumbs','url','url')]),cta(s),f(s,'aside_title'),f(s,'aside_text','textarea')]
+    elif name=='guide_index':
+        common=[f(s,'title',default_value='On this page')]
+        children=[repeater(s,'sections',[f(s+'_sections','target',instructions='Anchor of a following section, without #.'),f(s+'_sections','label')],instructions='Optional. Leave empty to list all following sections with a title and anchor.')]
+    elif name=='guide_steps':
+        children=[repeater(s,'steps',[f(s+'_steps','title'),f(s+'_steps','body','textarea')])]
+    elif name=='guide_contact':
+        children=[f(s,'panel_title'),cta(s)]
+    elif name=='guide_matrix':
+        children=[f(s,'row_heading'),repeater(s,'columns',[f(s+'_columns','label')]),
+                  repeater(s,'rows',[f(s+'_rows','label'),repeater(s+'_rows','cells',[f(s+'_cells','label'),f(s+'_cells','bubble','select',choices={'none':'None','small':'Small','medium':'Medium','large':'Large'},default_value='none',return_format='value')])]),
+                  f(s,'caption'),cta(s),f(s,'notes_title'),repeater(s,'notes',[f(s+'_notes','lead'),f(s+'_notes','body','textarea')])]
+    elif name=='guide_resources':
+        children=[repeater(s,'columns',[f(s+'_columns','title'),f(s+'_columns','body','textarea'),repeater(s+'_columns','links',[f(s+'_links','label'),f(s+'_links','url','url')])]),f(s,'closing','textarea')]
     elif name=='story_gallery': children=[repeater(s,'images',[f(s+'_images','url','image',return_format='url',preview_size='medium',library='all'),f(s+'_images','alt'),f(s+'_images','caption')])]
     layouts['layout_tmgl_pb_'+name]=dict(key='layout_tmgl_pb_'+name,name=name,label=label,display='block',sub_fields=common+children,min='',max='')
 group=dict(key='group_tmgl_page_builder',title='TMGL Page Builder (optional)',fields=[f('editor','tmgl_builder_enabled','true_false',label='Enable block composition',ui=1,default_value=0,instructions='For published pages in the global WordPress, enables /portal/<page-slug>. Add and drag components below to set their display order. Existing page URLs and other templates remain unchanged.'),f('editor','page_components','flexible_content',label='Page components',layouts=layouts,button_label='Add component',conditional_logic=[[dict(field='field_tmgl_pb_editor_tmgl_builder_enabled',operator='==',value='1')]])],location=[[dict(param='post_type',operator='==',value=t)] for t in ['portal','page','post','featured_stories','countries','dimensions','thematic-pages']],menu_order=30,position='normal',style='default',label_placement='top',instruction_placement='label',active=True,show_in_rest=1,description='Standalone TMGL page builder. No current template is replaced.')

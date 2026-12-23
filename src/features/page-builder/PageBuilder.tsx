@@ -8,6 +8,8 @@ import { EventsBanner, HtmlEmbed, RelatedVideos, Resources, SearchHero, TextSect
 import { embeddedFrames } from './embed';
 import { CollectionGrid } from './CollectionGrid';
 import { Cta } from './Cta';
+import { GuideBlock, GuideIndex } from './GuideBlocks';
+import guideStyles from './guide.module.scss';
 import styles from './page-builder.module.scss';
 
 export interface BuilderMessages {
@@ -137,11 +139,15 @@ export function PageBuilder({ components, context = {}, initialCollections, load
   const parsed = useMemo(() => parsePageComponents(components), [components]);
   const labels = { ...defaultMessages, ...messages };
   useEffect(() => { if (parsed.issues.length) onIssues?.(parsed.issues); }, [parsed.issues, onIssues]);
-  return <div className={styles.builder}>{parsed.components.map((block, index) => {
+  const renderBlock = (block: PageBlock, index: number) => {
     const collection = block.acf_fc_layout === 'multi_card_block' || block.acf_fc_layout === 'single_card_block';
     const ownHeading = block.acf_fc_layout === 'hero' || block.acf_fc_layout === 'story_header';
     const sectionKey = `${block.acf_fc_layout}-${index}`;
     const sectionProps = { id: block.anchor || undefined, 'data-page-layout': block.acf_fc_layout };
+    switch (block.acf_fc_layout) {
+      case 'guide_intro': case 'guide_steps': case 'guide_contact': case 'guide_matrix': case 'guide_resources':
+        return <section key={sectionKey} {...sectionProps} className={guideStyles.block}><GuideBlock block={block} /></section>;
+    }
     if (block.acf_fc_layout === 'hero' && block.hero_layout === 'compact_search') return <section key={sectionKey} {...sectionProps}><SearchHero block={block} /></section>;
     if (block.acf_fc_layout === 'events_banner') return <section key={sectionKey} {...sectionProps}><EventsBanner block={block} /></section>;
     if (block.acf_fc_layout === 'related_videos') return <section key={sectionKey} {...sectionProps}><RelatedVideos block={block} /></section>;
@@ -152,5 +158,21 @@ export function PageBuilder({ components, context = {}, initialCollections, load
         {collection ? <Collection block={block} context={context} initial={initialCollections?.[collectionKey(block, context)]} loader={loadCollection} messages={labels} /> : <StaticBlock block={block} messages={labels} />}
       </Stack></Container>
     </section>;
-  })}</div>;
+  };
+  const output = [];
+  for (let i = 0; i < parsed.components.length; i++) {
+    const block = parsed.components[i];
+    if (block.acf_fc_layout !== 'guide_index') {
+      output.push(renderBlock(block, i));
+      continue;
+    }
+    let end = i + 1;
+    while (end < parsed.components.length && parsed.components[end].acf_fc_layout !== 'guide_index') end++;
+    const following = parsed.components.slice(i + 1, end);
+    output.push(<GuideIndex key={i} block={block} following={following}>
+      {following.map((item, offset) => renderBlock(item, i + offset + 1))}
+    </GuideIndex>);
+    i = end - 1;
+  }
+  return <div className={styles.builder}>{output}</div>;
 }

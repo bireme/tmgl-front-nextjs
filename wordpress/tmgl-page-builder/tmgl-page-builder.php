@@ -26,3 +26,5 @@ add_action('admin_notices', function () {
         echo '<div class="notice notice-warning"><p>TMGL Page Builder requires ACF PRO (Flexible Content and Repeater fields).</p></div>';
     }
 });
+
+require_once __DIR__ . '/evidence-maps-about-editor.php';

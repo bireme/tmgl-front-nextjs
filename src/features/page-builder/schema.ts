@@ -39,7 +39,15 @@ export const collectionSchema = z.object({
 });
 
 const collection = (layout: 'multi_card_block' | 'single_card_block') => z.object({ ...common, acf_fc_layout: z.literal(layout), ...collectionSchema.shape });
+const links = z.array(cta).default([]);
+const guideCta = cta.default({ label: '', url: '' });
 const blocks = z.discriminatedUnion('acf_fc_layout', [
+  z.object({ ...common, acf_fc_layout: z.literal('guide_intro'), eyebrow: text, breadcrumbs: links, cta: guideCta, aside_title: text, aside_text: text }),
+  z.object({ ...common, acf_fc_layout: z.literal('guide_index'), sections: z.array(z.object({ target: text, label: text })).default([]) }),
+  z.object({ ...common, acf_fc_layout: z.literal('guide_steps'), steps: z.array(z.object({ title: text, body: text })).default([]) }),
+  z.object({ ...common, acf_fc_layout: z.literal('guide_contact'), panel_title: text, cta: guideCta }),
+  z.object({ ...common, acf_fc_layout: z.literal('guide_matrix'), row_heading: text, columns: z.array(z.object({ label: text })).default([]), rows: z.array(z.object({ label: text, cells: z.array(z.object({ label: text, bubble: z.enum(['none','small','medium','large']).default('none') })).default([]) })).default([]), caption: text, cta: guideCta, notes_title: text, notes: z.array(z.object({ lead: text, body: text })).default([]) }),
+  z.object({ ...common, acf_fc_layout: z.literal('guide_resources'), columns: z.array(z.object({ title: text, body: text, links })).default([]), closing: text }),
   z.object({ ...common, acf_fc_layout: z.literal('hero'), background_image: url, image: url, ctas: z.array(cta).default([]), hero_layout: z.enum(['standard', 'compact_search']).default('standard'), hero_height: z.coerce.number().int().min(240).max(600).default(360), search_url: url, search_query: text, search_links: z.array(cta).default([]) }),
   z.object({ ...common, acf_fc_layout: z.literal('infographic'), image, component_layout: z.enum(['image-left', 'image-right', 'full']).default('full'), hotspots: z.array(z.object({ label: z.string().min(1), description: text, url, x: z.coerce.number().min(0).max(100), y: z.coerce.number().min(0).max(100) })).default([]) }),
   z.object({ ...common, acf_fc_layout: z.literal('feature_cards'), items: z.array(item).default([]) }),

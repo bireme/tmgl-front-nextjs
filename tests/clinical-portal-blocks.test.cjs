@@ -159,9 +159,26 @@ test('the import exposes the requested layouts/options and only title plus HTML 
   assert.deepEqual(imported, JSON.parse(fs.readFileSync('wordpress/tmgl-page-builder/acf-import.json')));
   const layouts = Object.values(imported[0].fields.find((f) => f.name === 'page_components').layouts);
   const fields = (name) => layouts.find((l) => l.name === name).sub_fields;
-  assert.equal(layouts.length, 20);
+  assert.equal(layouts.length, 26);
   assert.deepEqual(fields('html_embed').map((f) => f.name), ['title', 'html_content']);
   assert.ok(fields('hero').some((f) => f.name === 'search_links'));
   assert.ok(fields('multi_card_block').some((f) => f.name === 'background_color'));
   assert.ok(fields('multi_card_block').some((f) => f.name === 'section_layout'));
+});
+
+test('the About preset renders its table, ordered steps and only navigable section links', () => {
+  const rows = require('../wordpress/tmgl-page-builder/evidence-maps-about-preset.json');
+  assert.deepEqual(parsePageComponents(rows).issues, []);
+  const html = render(rows);
+  const index = html.match(/<nav[^>]*aria-label="On this page"[^>]*>(.*?)<\/nav>/s)[1];
+  const targets = [...index.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  assert.equal(targets.length, 5);
+  for (const target of targets) assert.ok(html.includes(`id="${target}"`));
+  assert.match(html, /<table>/);
+  assert.match(html, /Publication and dissemination/);
+  assert.doesNotMatch(html, /href="#"|href=""/);
+  const edited = render([{ acf_fc_layout: 'guide_index', sections: [{ target: 'removed', label: 'Deleted' }] },
+    { acf_fc_layout: 'guide_contact', anchor: 'contact', cta: { label: 'Contact', url: '/form' } }]);
+  assert.doesNotMatch(edited, /Deleted/);
+  assert.match(edited, /href="\/form"/);
 });

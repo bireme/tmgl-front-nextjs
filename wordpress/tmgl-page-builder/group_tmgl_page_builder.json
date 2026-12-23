@@ -2415,6 +2415,477 @@
           ],
           "min": "",
           "max": ""
+        },
+        "layout_tmgl_pb_guide_intro": {
+          "key": "layout_tmgl_pb_guide_intro",
+          "name": "guide_intro",
+          "label": "Guide introduction + disclaimer",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_intro_anchor",
+              "name": "anchor",
+              "label": "Anchor",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_description",
+              "name": "description",
+              "label": "Description",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_eyebrow",
+              "name": "eyebrow",
+              "label": "Eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_breadcrumbs",
+              "name": "breadcrumbs",
+              "label": "Breadcrumbs",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_intro_breadcrumbs_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_intro_breadcrumbs_url",
+                  "name": "url",
+                  "label": "Url",
+                  "type": "text",
+                  "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_cta",
+              "name": "cta",
+              "label": "Cta",
+              "type": "group",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_intro_cta_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_intro_cta_url",
+                  "name": "url",
+                  "label": "Url",
+                  "type": "text",
+                  "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_aside_title",
+              "name": "aside_title",
+              "label": "Aside Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_intro_aside_text",
+              "name": "aside_text",
+              "label": "Aside Text",
+              "type": "textarea"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_tmgl_pb_guide_index": {
+          "key": "layout_tmgl_pb_guide_index",
+          "name": "guide_index",
+          "label": "Sticky section index",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_index_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text",
+              "default_value": "On this page"
+            },
+            {
+              "key": "field_tmgl_pb_guide_index_sections",
+              "name": "sections",
+              "label": "Sections",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_index_sections_target",
+                  "name": "target",
+                  "label": "Target",
+                  "type": "text",
+                  "instructions": "Anchor of a following section, without #."
+                },
+                {
+                  "key": "field_tmgl_pb_guide_index_sections_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                }
+              ],
+              "instructions": "Optional. Leave empty to list all following sections with a title and anchor."
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_tmgl_pb_guide_steps": {
+          "key": "layout_tmgl_pb_guide_steps",
+          "name": "guide_steps",
+          "label": "Numbered methodology cards",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_steps_anchor",
+              "name": "anchor",
+              "label": "Anchor",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+            },
+            {
+              "key": "field_tmgl_pb_guide_steps_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_steps_description",
+              "name": "description",
+              "label": "Description",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_guide_steps_steps",
+              "name": "steps",
+              "label": "Steps",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_steps_steps_title",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_steps_steps_body",
+                  "name": "body",
+                  "label": "Body",
+                  "type": "textarea"
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_tmgl_pb_guide_contact": {
+          "key": "layout_tmgl_pb_guide_contact",
+          "name": "guide_contact",
+          "label": "Contact callout",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_contact_anchor",
+              "name": "anchor",
+              "label": "Anchor",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+            },
+            {
+              "key": "field_tmgl_pb_guide_contact_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_contact_description",
+              "name": "description",
+              "label": "Description",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_guide_contact_panel_title",
+              "name": "panel_title",
+              "label": "Panel Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_contact_cta",
+              "name": "cta",
+              "label": "Cta",
+              "type": "group",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_contact_cta_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_contact_cta_url",
+                  "name": "url",
+                  "label": "Url",
+                  "type": "text",
+                  "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_tmgl_pb_guide_matrix": {
+          "key": "layout_tmgl_pb_guide_matrix",
+          "name": "guide_matrix",
+          "label": "Illustrated matrix + reading notes",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_matrix_anchor",
+              "name": "anchor",
+              "label": "Anchor",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_description",
+              "name": "description",
+              "label": "Description",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_row_heading",
+              "name": "row_heading",
+              "label": "Row Heading",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_columns",
+              "name": "columns",
+              "label": "Columns",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_matrix_columns_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_rows",
+              "name": "rows",
+              "label": "Rows",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_matrix_rows_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_matrix_rows_cells",
+                  "name": "cells",
+                  "label": "Cells",
+                  "type": "repeater",
+                  "layout": "block",
+                  "button_label": "Add item",
+                  "sub_fields": [
+                    {
+                      "key": "field_tmgl_pb_guide_matrix_cells_label",
+                      "name": "label",
+                      "label": "Label",
+                      "type": "text"
+                    },
+                    {
+                      "key": "field_tmgl_pb_guide_matrix_cells_bubble",
+                      "name": "bubble",
+                      "label": "Bubble",
+                      "type": "select",
+                      "choices": {
+                        "none": "None",
+                        "small": "Small",
+                        "medium": "Medium",
+                        "large": "Large"
+                      },
+                      "default_value": "none",
+                      "return_format": "value"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_caption",
+              "name": "caption",
+              "label": "Caption",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_cta",
+              "name": "cta",
+              "label": "Cta",
+              "type": "group",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_matrix_cta_label",
+                  "name": "label",
+                  "label": "Label",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_matrix_cta_url",
+                  "name": "url",
+                  "label": "Url",
+                  "type": "text",
+                  "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_notes_title",
+              "name": "notes_title",
+              "label": "Notes Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_matrix_notes",
+              "name": "notes",
+              "label": "Notes",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_matrix_notes_lead",
+                  "name": "lead",
+                  "label": "Lead",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_matrix_notes_body",
+                  "name": "body",
+                  "label": "Body",
+                  "type": "textarea"
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_tmgl_pb_guide_resources": {
+          "key": "layout_tmgl_pb_guide_resources",
+          "name": "guide_resources",
+          "label": "Resource columns",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_tmgl_pb_guide_resources_anchor",
+              "name": "anchor",
+              "label": "Anchor",
+              "type": "text",
+              "instructions": "Optional unique anchor: letters, numbers, underscores and hyphens; start with a letter."
+            },
+            {
+              "key": "field_tmgl_pb_guide_resources_title",
+              "name": "title",
+              "label": "Title",
+              "type": "text"
+            },
+            {
+              "key": "field_tmgl_pb_guide_resources_description",
+              "name": "description",
+              "label": "Description",
+              "type": "textarea"
+            },
+            {
+              "key": "field_tmgl_pb_guide_resources_columns",
+              "name": "columns",
+              "label": "Columns",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_tmgl_pb_guide_resources_columns_title",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "text"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_resources_columns_body",
+                  "name": "body",
+                  "label": "Body",
+                  "type": "textarea"
+                },
+                {
+                  "key": "field_tmgl_pb_guide_resources_columns_links",
+                  "name": "links",
+                  "label": "Links",
+                  "type": "repeater",
+                  "layout": "block",
+                  "button_label": "Add item",
+                  "sub_fields": [
+                    {
+                      "key": "field_tmgl_pb_guide_resources_links_label",
+                      "name": "label",
+                      "label": "Label",
+                      "type": "text"
+                    },
+                    {
+                      "key": "field_tmgl_pb_guide_resources_links_url",
+                      "name": "url",
+                      "label": "Url",
+                      "type": "text",
+                      "instructions": "HTTP(S) URL, local path starting with /, or #anchor."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "field_tmgl_pb_guide_resources_closing",
+              "name": "closing",
+              "label": "Closing",
+              "type": "textarea"
+            }
+          ],
+          "min": "",
+          "max": ""
         }
       },
       "button_label": "Add component",
