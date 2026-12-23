@@ -1,3 +1,5 @@
+import Content from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { countryPageProps } from "@/server/wordpress";
 import { useMemo, useCallback, useContext, useEffect, useState } from "react";
 import { Alert, Container, Flex, Grid, LoadingOverlay } from "@mantine/core";
@@ -24,7 +26,7 @@ import styles from "../../../styles/pages/home.module.scss";
 import { useRouter } from "next/router";
 import { IconAlertCircleFilled, IconInfoCircle } from "@tabler/icons-react";
 
-export default function CountryHome({ initialPost }: { initialPost: Post }) {
+function CountryHome({ initialPost }: { initialPost: Post }) {
   const router = useRouter();
   const _postApiHelper = useMemo(() => new PostsApi(), []);
   const [properties, setProperties] = useState<CountryAcfProps>(initialPost.acf);
@@ -348,4 +350,10 @@ export default function CountryHome({ initialPost }: { initialPost: Post }) {
   );
 }
 
-export const getServerSideProps = countryPageProps;
+const regionalProps = countryPageProps;
+
+export const getServerSideProps = withGlobalPages(regionalProps);
+
+export default function Route(props: GlobalContentProps | { initialPost: Post }) {
+  return 'trail' in props ? <Content {...props} /> : <CountryHome {...props} />;
+}

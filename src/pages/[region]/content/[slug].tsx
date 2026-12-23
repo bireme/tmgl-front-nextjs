@@ -1,3 +1,5 @@
+import GlobalContent from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { useMemo, useCallback, useContext, useEffect, useState } from "react";
 import { postPageProps, type PostPageProps } from "@/server/wordpress";
 import { Container, Flex, Grid, LoadingOverlay } from "@mantine/core";
@@ -21,7 +23,7 @@ import { ShareModal } from "@/components/share";
 import styles from "../../../styles/pages/pages.module.scss";
 import { useRouter } from "next/router";
 
-export default function Content({ initialPost, initialChildren }: PostPageProps) {
+function Content({ initialPost, initialChildren }: PostPageProps) {
   const router = useRouter();
   const {
     query: { slug },
@@ -179,4 +181,8 @@ export default function Content({ initialPost, initialChildren }: PostPageProps)
   );
 }
 
-export const getServerSideProps = postPageProps("pages");
+export const getServerSideProps = withGlobalPages(postPageProps("pages"), "content");
+
+export default function Route(props: GlobalContentProps | PostPageProps) {
+  return 'trail' in props ? <GlobalContent {...props} /> : <Content {...props} />;
+}

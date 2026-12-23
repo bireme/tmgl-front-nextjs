@@ -1,3 +1,5 @@
+import Content from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { postDescription } from "@/helpers/description";
 import type { GetServerSideProps } from "next";
 import { publishedPosts, publishedRegions } from "@/server/wordpress";
@@ -26,7 +28,7 @@ import { url } from "inspector";
 import { useRouter } from "next/router";
 import { capitalizeFirstLetter } from "@/helpers/stringhelper";
 
-export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
+function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
   const router = useRouter();
   const { setRegionName } = useContext(GlobalContext);
   const { globalConfig } = useContext(GlobalContext);
@@ -217,7 +219,7 @@ export default function RegionHome({ initialAcf }: { initialAcf: HomeAcf }) {
   );
 }
 
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
+const regionalProps: GetServerSideProps = async ({ params }) => {
   const region = params?.region;
   if (typeof region !== "string") return { notFound: true };
   const regions = await publishedRegions();
@@ -226,3 +228,9 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   if (!posts[0]) return { notFound: true };
   return { props: { initialAcf: posts[0].acf, seoDescription: postDescription(posts[0]) } };
 };
+
+export const getServerSideProps = withGlobalPages(regionalProps);
+
+export default function Route(props: GlobalContentProps | { initialAcf: HomeAcf }) {
+  return 'trail' in props ? <Content {...props} /> : <RegionHome {...props} />;
+}

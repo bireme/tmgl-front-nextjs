@@ -12,6 +12,7 @@ function renderHome(globalConfig, region = 'afro') {
   ).outputText;
   const loaded = { exports: {} };
   const mocks = {
+    '@/server/pageHierarchy': { withGlobalPages: fn => fn },
     react: {
       useState: (initial) => [initial, () => {}],
       useContext: () => ({ globalConfig, setRegionName() {} }),
@@ -26,7 +27,8 @@ function renderHome(globalConfig, region = 'afro') {
     return new Proxy({ __esModule: true }, { get: (target, key) => target[key] ?? `${name}:${String(key)}` });
   };
   new Function('require', 'module', 'exports', code)(localRequire, loaded, loaded.exports);
-  return loaded.exports.default({ initialAcf: { search: {}, resources: [] } });
+  const page = loaded.exports.default({ initialAcf: { search: {}, resources: [] } });
+  return page.type(page.props);
 }
 
 function find(tree, type) {

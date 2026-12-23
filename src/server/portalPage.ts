@@ -29,15 +29,17 @@ export const portalPageProps: GetServerSideProps<PortalPageProps> = async ({ par
   const post = posts[0];
   // Preparing a page elsewhere must not expose it in the new namespace by accident.
   if (!post || post.status !== 'publish' || ![true, 1, '1'].includes(post.acf?.tmgl_builder_enabled)) return { notFound: true };
+  return { props: builderViewProps(post) };
+};
+
+export function builderViewProps(post: Awaited<ReturnType<typeof publishedPosts>>[number]): PortalPageProps {
   const { components, issues } = parsePageComponents(post.acf?.page_components);
   if (issues.length) console.warn(`[portal] Page ${post.id} has invalid components`, issues);
   const locale = contextSchema.safeParse({ language: post.lang || 'en' });
   return {
-    props: {
       title: plainText(post.title?.rendered),
       language: locale.success ? locale.data.language : 'en',
       components,
       seoDescription: postDescription(post) || components.map((block) => descriptionText(block.description)).find(Boolean) || '',
-    },
   };
-};
+}

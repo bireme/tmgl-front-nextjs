@@ -1,3 +1,5 @@
+import GlobalContent from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { postPageProps, type PostPageProps } from "@/server/wordpress";
 import { Container, Grid, LoadingOverlay } from "@mantine/core";
 import {
@@ -16,7 +18,7 @@ import { decodeHtmlEntities } from "@/helpers/stringhelper";
 import styles from "../../../styles/pages/pages.module.scss";
 import { useRouter } from "next/router";
 
-export default function Dimensions({ initialPost, initialChildren }: PostPageProps) {
+function Dimensions({ initialPost, initialChildren }: PostPageProps) {
   const router = useRouter();
   const {
     query: { slug, region },
@@ -85,4 +87,8 @@ export default function Dimensions({ initialPost, initialChildren }: PostPagePro
   );
 }
 
-export const getServerSideProps = postPageProps("dimensions");
+export const getServerSideProps = withGlobalPages(postPageProps("dimensions"), "dimensions");
+
+export default function Route(props: GlobalContentProps | PostPageProps) {
+  return 'trail' in props ? <GlobalContent {...props} /> : <Dimensions {...props} />;
+}

@@ -1,5 +1,5 @@
 import { publishedRegions } from "@/server/wordpress";
-import { IS_PRODUCTION, SITE_ORIGIN, canonicalPath, isIndexablePath } from "@/helpers/seo";
+import { IS_PRODUCTION, SITE_ORIGIN, canonicalPath, isIndexablePath, pageAncestors, publicPagePath, type CmsPageNode } from "@/helpers/seo";
 import type { GetServerSideProps } from "next";
 import axios, { AxiosInstance } from "axios";
 
@@ -10,8 +10,7 @@ type SitemapEntry = {
   lastModified?: string;
 };
 
-type WpItem = {
-  slug: string;
+type WpItem = CmsPageNode & {
   modified?: string;
 };
 
@@ -36,7 +35,7 @@ const STATIC_ROUTES = [
 ];
 
 const GLOBAL_WP_ROUTES = [
-  { postType: "pages", route: "/content" },
+  { postType: "pages", route: "" },
   { postType: "posts", route: "/news" },
   { postType: "event", route: "/events" },
   { postType: "featured_stories", route: "/featured-stories" },
@@ -81,7 +80,7 @@ async function fetchAllWpItems(
     per_page: 100,
     page: 1,
     status: "publish",
-    _fields: "slug,modified",
+    _fields: postType === "pages" ? "id,parent,slug,modified" : "slug,modified",
   };
   const firstPage = await api.get<WpItem[]>(postType, { params }).catch((error) => {
     // Regional WordPress sites do not all register the same custom post types.
@@ -106,9 +105,19 @@ async function fetchWpEntries(
   api: AxiosInstance,
   postType: string,
   route: string,
-  optionalPostType = false
+  optionalPostType = false,
+  regions?: Promise<WpTerm[]>
 ): Promise<SitemapEntry[]> {
   const items = await fetchAllWpItems(api, postType, optionalPostType);
+  if (regions && postType === "pages") {
+    const registered = await regions;
+    const byId = new Map(items.map(item => [item.id, item]));
+    return items.flatMap(item => {
+      if (!isIndexablePath('/content/' + item.slug)) return [];
+      const path = publicPagePath(pageAncestors(item, byId), registered);
+      return path ? [{ path, lastModified: normalizeDate(item.modified) }] : [];
+    });
+  }
   return items
     .filter(({ slug }) => Boolean(slug))
     .map(({ slug, modified }) => ({
@@ -226,11 +235,12 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     timeout: 20000,
   });
 
+  const regionsPromise = publishedRegions();
   const globalResults = await Promise.allSettled([
     ...GLOBAL_WP_ROUTES.map(({ postType, route }) =>
-      fetchWpEntries(wpApi, postType, route)
+      fetchWpEntries(wpApi, postType, route, false, regionsPromise)
     ),
-    publishedRegions(),
+    regionsPromise,
     fetchBvsEntries("resource", "TMGL-EV", "/evidence-maps"),
     fetchBvsEntries("title", "TMGL", "/journals"),
   ]);

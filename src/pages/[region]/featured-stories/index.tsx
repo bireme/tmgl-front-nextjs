@@ -1,3 +1,5 @@
+import GlobalContent from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { collectionPageProps } from "@/server/collectionMetadata";
 import { BreadCrumbs } from "@/components/breadcrumbs";
 import { Container, Flex } from "@mantine/core";
@@ -10,7 +12,7 @@ import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { capitalizeFirstLetter } from "@/helpers/stringhelper";
 
-export default function FeaturedStories() {
+function FeaturedStories() {
   const { globalConfig } = useContext(GlobalContext);
   const [displayType, setDisplayType] = useState<string>("column");
   const router = useRouter();
@@ -106,4 +108,8 @@ export default function FeaturedStories() {
 }
 
 // Dynamic routes need request-time rendering so metadata contains the actual URL.
-export const getServerSideProps = collectionPageProps("featured-stories");
+export const getServerSideProps = withGlobalPages(collectionPageProps("featured-stories"), "featured-stories");
+
+export default function Route(props: GlobalContentProps | {}) {
+  return 'trail' in props ? <GlobalContent {...props} /> : <FeaturedStories />;
+}

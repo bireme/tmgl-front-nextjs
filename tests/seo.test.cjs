@@ -231,15 +231,17 @@ function response() {
 
 test('sitemap and robots use configured origin even with spoofed proxy headers; omit aliases', async () => {
   const axios = { create: () => ({ get: async (type) => ({
-    data: type === 'region' ? [] : type === 'pages' ? [{ slug: 'home-global' }, { slug: 'about-us' }, { slug: 'about-us' }] : [], headers: {},
+    data: type === 'region' ? [] : type === 'pages' ? [{ id: 1, parent: 0, slug: 'home-global' }, { id: 2, parent: 0, slug: 'about-us' }, { id: 3, parent: 2, slug: 'team' }, { id: 4, parent: 999, slug: 'orphan' }] : [], headers: {},
   }) }), isAxiosError: () => false };
   const sitemap = load('src/pages/sitemap.xml.tsx', { axios, '@/helpers/crypto': {}, '@/helpers/seo': seo, '@/server/wordpress': { publishedRegions: async () => [] } });
   const req = { headers: { host: 'evil.example', 'x-forwarded-proto': 'http' } };
   const res = response();
   await sitemap.getServerSideProps({ req, res });
   assert.equal(res.statusCode, 200);
-  assert.ok(res.body.includes(`${seo.SITE_ORIGIN}/content/about-us`));
-  assert.equal((res.body.match(/\/content\/about-us/g) || []).length, 1);
+  assert.ok(res.body.includes(`${seo.SITE_ORIGIN}/about-us/team</loc>`));
+  assert.ok(!res.body.includes("/content/about-us"));
+  assert.ok(!res.body.includes("/orphan"));
+  assert.equal((res.body.match(/\/about-us<\/loc>/g) || []).length, 1);
   assert.ok(!res.body.includes('home-global'));
   assert.ok(!res.body.includes('evil.example'));
   const robots = load('src/pages/robots.txt.tsx', { '@/helpers/seo': seo });

@@ -1,3 +1,5 @@
+import GlobalContent from "@/components/GlobalContentPage";
+import { withGlobalPages, type GlobalContentProps } from "@/server/pageHierarchy";
 import { postPageProps, type PostPageProps } from "@/server/wordpress";
 import {
   FirstSection,
@@ -14,7 +16,7 @@ import { Post } from "@/services/types/posts.dto";
 import { PostsApi } from "@/services/posts/PostsApi";
 import { useRouter } from "next/router";
 
-export default function FeaturedStories({ initialPost, initialChildren }: PostPageProps) {
+function FeaturedStories({ initialPost, initialChildren }: PostPageProps) {
   
   const [post, setPost] = useState<Post>(initialPost);
   const [acf, setAcf] = useState<FeaturedStoriesAcf>(initialPost.acf);
@@ -85,4 +87,10 @@ export default function FeaturedStories({ initialPost, initialChildren }: PostPa
       )}
     </>
   );
-}export const getServerSideProps = postPageProps("featured_stories");
+}
+
+export const getServerSideProps = withGlobalPages(postPageProps("featured_stories"), "featured-stories");
+
+export default function Route(props: GlobalContentProps | PostPageProps) {
+  return 'trail' in props ? <GlobalContent {...props} /> : <FeaturedStories {...props} />;
+}
